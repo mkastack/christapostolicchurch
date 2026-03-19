@@ -60,15 +60,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
           {/* About Column */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-3 mb-4 h-12">
+            <div className="flex items-center gap-2 mb-4 h-8">
               <img
                 src={churchLogo}
                 alt="CACI Logo"
-                className="h-12 w-12 object-contain bg-white rounded-full p-1 shadow-sm"
+                className="h-8 w-8 object-contain bg-white rounded-full p-0.5 shadow-sm"
               />
               <div className="flex flex-col justify-center">
-                <h3 className="font-serif font-bold text-base text-white leading-tight mb-1">Christ Apostolic Church</h3>
-                <span className="text-[11px] text-white/60 font-medium leading-none">International Bubiashie Central</span>
+                <h3 className="font-serif font-bold text-xs text-white leading-tight uppercase tracking-wider mb-0.5">Christ Apostolic Church</h3>
+                <span className="text-[9px] text-white/50 font-medium leading-none">International Bubiashie Central</span>
               </div>
             </div>
             <p className="text-white/70 text-sm leading-relaxed mb-6 font-body text-justify">
@@ -84,8 +84,8 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <div className="h-12 flex items-center mb-4">
-              <h4 className="font-serif font-bold text-white text-lg">Quick Links</h4>
+            <div className="h-8 flex items-center mb-4">
+              <h4 className="font-serif font-bold text-xs text-white uppercase tracking-wider">Quick Links</h4>
             </div>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
@@ -103,8 +103,8 @@ export function Footer() {
 
           {/* Ministries */}
           <div>
-            <div className="h-12 flex items-center mb-4">
-              <h4 className="font-serif font-bold text-white text-lg">Ministries</h4>
+            <div className="h-8 flex items-center mb-4">
+              <h4 className="font-serif font-bold text-xs text-white uppercase tracking-wider">Ministries</h4>
             </div>
             <ul className="space-y-2">
               {ministries.map((ministry) => (
@@ -123,8 +123,8 @@ export function Footer() {
           {/* Newsletter & Socials */}
           <div className="flex flex-col h-full justify-between">
             <div>
-              <div className="flex items-center gap-4 mb-4 h-12">
-                <h4 className="font-serif font-bold text-white text-lg whitespace-nowrap">Stay Connected</h4>
+              <div className="flex items-center gap-4 mb-4 h-8">
+                <h4 className="font-serif font-bold text-xs text-white uppercase tracking-wider whitespace-nowrap">Stay Connected</h4>
                 <div className="flex gap-2">
                   {socialLinks.map((social) => (
                     <a
