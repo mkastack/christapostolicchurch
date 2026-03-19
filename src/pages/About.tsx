@@ -109,10 +109,10 @@ export default function AboutPage() {
                   { icon: Heart, label: "50+", desc: "Outreach Programs" },
                   { icon: BookOpen, label: "6", desc: "Active Ministries" },
                 ].map((stat) => (
-                  <div key={stat.label} className="group bg-church-cream rounded-2xl p-6 text-center hover:bg-white hover:shadow-2xl hover:scale-105 hover:!-translate-y-2 transition-all duration-300">
-                    <stat.icon className="w-8 h-8 text-church-red mx-auto mb-3 transition-transform duration-300 group-hover:scale-110" />
-                    <p className="font-serif text-3xl font-bold text-foreground">{stat.label}</p>
-                    <p className="text-muted-foreground text-sm">{stat.desc}</p>
+                  <div key={stat.label} className="group bg-church-cream rounded-2xl p-6 text-center hover:bg-white hover:shadow-soft hover:!-translate-y-1 transition-all duration-300 border border-transparent hover:border-church-gold/10">
+                    <stat.icon className="w-8 h-8 text-church-red mx-auto mb-3 transition-transform duration-300 group-hover:scale-105" />
+                    <p className="font-serif text-2xl font-bold text-foreground">{stat.label}</p>
+                    <p className="text-muted-foreground text-[13px]">{stat.desc}</p>
                   </div>
                 ))}
               </motion.div>
