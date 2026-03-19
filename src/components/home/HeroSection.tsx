@@ -162,7 +162,7 @@ export function HeroSection() {
               size="lg"
               variant="heroOutline"
               onClick={handleVisitUs}
-              className="border-2 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 font-semibold text-base px-8 py-6 bg-transparent"
+              className="bg-transparent"
             >
               <MapPin className="w-5 h-5 mr-2" />
               Visit Us

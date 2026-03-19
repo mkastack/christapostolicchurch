@@ -105,7 +105,7 @@ export default function MinistriesPage() {
                   transition={{ duration: 0.5 }}
                   className="scroll-mt-32"
                 >
-                  <div className={`group bg-white rounded-3xl overflow-hidden shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 ${
+                  <div className={`group bg-card border border-border rounded-3xl overflow-hidden shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 ${
                     index % 2 === 0 ? "" : "lg:flex-row-reverse"
                   }`}>
                     <div className="grid lg:grid-cols-2">

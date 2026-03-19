@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
+import { useRef, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Users, Target, Heart, BookOpen } from "lucide-react";
@@ -36,6 +37,26 @@ const beliefs = [
   "We believe in the spiritual unity of believers in our Lord Jesus Christ.",
 ];
 
+function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (latest) => Math.round(latest));
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (inView) {
+      animate(count, value, { duration: 2, ease: "easeOut" });
+    }
+  }, [inView, value, count]);
+
+  return (
+    <span ref={ref}>
+      <motion.span>{rounded}</motion.span>
+      {suffix}
+    </span>
+  );
+}
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
@@ -72,7 +93,7 @@ export default function AboutPage() {
         </section>
 
         {/* History Section */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <motion.div
@@ -104,14 +125,16 @@ export default function AboutPage() {
                 className="grid grid-cols-2 gap-4"
               >
                 {[
-                  { icon: Users, label: "500+", desc: "Members" },
-                  { icon: Target, label: "25+", desc: "Years of Ministry" },
-                  { icon: Heart, label: "50+", desc: "Outreach Programs" },
-                  { icon: BookOpen, label: "6", desc: "Active Ministries" },
+                  { icon: Users, value: 500, suffix: "+", desc: "Members" },
+                  { icon: Target, value: 25, suffix: "+", desc: "Years of Ministry" },
+                  { icon: Heart, value: 50, suffix: "+", desc: "Outreach Programs" },
+                  { icon: BookOpen, value: 6, suffix: "", desc: "Active Ministries" },
                 ].map((stat) => (
-                  <div key={stat.label} className="group bg-church-cream rounded-2xl p-6 text-center hover:bg-white hover:shadow-soft hover:!-translate-y-1 transition-all duration-300 border border-transparent hover:border-church-gold/10">
+                  <div key={stat.desc} className="group bg-card border border-border rounded-2xl p-6 text-center hover:bg-white dark:hover:bg-white/5 hover:shadow-lg hover:!-translate-y-1 transition-all duration-300 hover:border-church-gold/20">
                     <stat.icon className="w-8 h-8 text-church-red mx-auto mb-3 transition-transform duration-300 group-hover:scale-105" />
-                    <p className="font-serif text-2xl font-bold text-foreground">{stat.label}</p>
+                    <p className="font-serif text-2xl font-bold text-foreground">
+                      <Counter value={stat.value} suffix={stat.suffix} />
+                    </p>
                     <p className="text-muted-foreground text-[13px]">{stat.desc}</p>
                   </div>
                 ))}
@@ -128,7 +151,7 @@ export default function AboutPage() {
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="group bg-white rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300"
+                className="group bg-card rounded-2xl p-8 border border-border shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300"
               >
                 <div className="w-14 h-14 rounded-xl bg-church-gold/10 flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 group-hover:bg-church-gold/20">
                   <Target className="w-7 h-7 text-church-red" />
@@ -144,7 +167,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="group bg-white rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300"
+                className="group bg-card rounded-2xl p-8 border border-border shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300"
               >
                 <div className="w-14 h-14 rounded-xl bg-church-gold/10 flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 group-hover:bg-church-gold/20">
                   <Heart className="w-7 h-7 text-church-red" />
@@ -160,7 +183,7 @@ export default function AboutPage() {
         </section>
 
         {/* Statement of Faith */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-background">
           <div className="container mx-auto px-4">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -210,7 +233,7 @@ export default function AboutPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="group bg-white rounded-2xl overflow-hidden shadow-[0_3px_10_rgba(0,0,0,0.08)] hover:!shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 text-center"
+                  className="group bg-card rounded-2xl overflow-hidden border border-border shadow-[0_3px_10_rgba(0,0,0,0.08)] hover:!shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 text-center"
                 >
                   <div className="aspect-square overflow-hidden">
                     <img

@@ -39,7 +39,7 @@ const latestSermons = [
 
 export function SermonsSection() {
   return (
-    <section className="py-20 lg:py-28 bg-white">
+    <section className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <motion.div
@@ -69,7 +69,7 @@ export function SermonsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group bg-white rounded-2xl shadow-[0_2px_6px_rgba(0,0,0,0.06)] hover:!shadow-[0_10px_20px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 overflow-hidden border border-border"
+              className="group bg-card rounded-2xl shadow-[0_2px_6px_rgba(0,0,0,0.06)] hover:!shadow-[0_10px_20px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 overflow-hidden border border-border"
             >
               {/* Thumbnail */}
               <div className="relative overflow-hidden aspect-video">

@@ -56,7 +56,7 @@ export function Footer() {
       </div>
 
       {/* Main Footer Section */}
-      <div className="container mx-auto px-6 pt-16 pb-8">
+      <div className="container mx-auto px-6 pt-8 pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
           {/* About Column */}
           <div className="lg:col-span-1">
@@ -87,7 +87,7 @@ export function Footer() {
             <div className="h-12 flex items-center mb-4">
               <h4 className="font-serif font-bold text-white text-lg">Quick Links</h4>
             </div>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
@@ -106,7 +106,7 @@ export function Footer() {
             <div className="h-12 flex items-center mb-4">
               <h4 className="font-serif font-bold text-white text-lg">Ministries</h4>
             </div>
-            <ul className="space-y-4">
+            <ul className="space-y-2">
               {ministries.map((ministry) => (
                 <li key={ministry.name}>
                   <Link

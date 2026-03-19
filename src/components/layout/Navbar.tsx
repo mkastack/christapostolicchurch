@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTheme } from "@/components/theme-provider";
 import churchLogo from "/a059542ad7c3b522cceee8f4e710a798-removebg-preview.png";
 
 const navLinks = [
@@ -27,6 +28,7 @@ export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const { theme, setTheme } = useTheme();
   const location = useLocation();
 
   useEffect(() => {
@@ -41,13 +43,17 @@ export function Navbar() {
     setIsMobileMenuOpen(false);
   }, [location]);
 
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
   return (
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled 
-          ? "bg-white/95 backdrop-blur-md shadow-soft" 
+          ? "bg-background/95 backdrop-blur-md shadow-soft border-b border-border/10" 
           : "bg-transparent"
       }`}
     >
@@ -58,11 +64,11 @@ export function Navbar() {
             <img 
               src={churchLogo} 
               alt="Christ Apostolic Church International" 
-              className="h-12 w-12 object-contain"
+              className="h-10 w-10 lg:h-12 lg:w-12 object-contain"
             />
             <div className={`hidden sm:flex flex-col justify-center transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>
-              <span className="font-serif font-bold text-base leading-none mb-0.5">Christ Apostolic Church</span>
-              <span className="text-[11px] font-medium opacity-90 leading-none">International Bubiashie Central</span>
+              <span className="font-serif font-bold text-sm lg:text-base leading-none mb-0.5">Christ Apostolic Church</span>
+              <span className="text-[10px] lg:text-[11px] font-medium opacity-90 leading-none">International Bubiashie Central</span>
             </div>
           </Link>
 
@@ -83,7 +89,7 @@ export function Navbar() {
                         ? "text-church-red bg-church-gold/10" 
                         : "text-church-red"
                       : isScrolled
-                        ? "text-foreground/80 hover:text-church-deep-blue hover:bg-muted"
+                        ? "text-foreground/80 hover:text-church-deep-blue dark:hover:text-church-gold hover:bg-muted"
                         : "text-white/90 hover:text-white hover:bg-white/10"
                   }`}
                 >
@@ -98,13 +104,13 @@ export function Navbar() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
-                      className="absolute top-full left-0 mt-1 bg-white rounded-lg shadow-card py-2 min-w-[180px]"
+                      className="absolute top-full left-0 mt-1 bg-background border border-border shadow-card py-2 min-w-[180px] rounded-lg"
                     >
                       {link.subLinks.map((subLink) => (
                         <Link
                           key={subLink.name}
                           to={subLink.path}
-                          className="block px-4 py-2 text-sm text-foreground/80 hover:text-church-deep-blue hover:bg-muted transition-colors"
+                          className="block px-4 py-2 text-sm text-foreground/80 hover:text-church-deep-blue dark:hover:text-church-gold hover:bg-muted transition-colors"
                         >
                           {subLink.name}
                         </Link>
@@ -116,22 +122,35 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden lg:block">
-            <Button className="bg-gradient-red text-white hover:opacity-90 transition-opacity" asChild>
-              <Link to="/give">Donate</Link>
-            </Button>
-          </div>
+          <div className="flex items-center gap-4">
+            {/* Theme Toggle */}
+            <button
+              onClick={toggleTheme}
+              className={`p-2 rounded-lg transition-colors ${
+                isScrolled ? "text-foreground hover:bg-muted" : "text-white hover:bg-white/10"
+              }`}
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </button>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              isScrolled ? "text-foreground hover:bg-muted" : "text-white hover:bg-white/10"
-            }`}
-          >
-            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+            {/* CTA Button */}
+            <div className="hidden lg:block">
+              <Button className="bg-gradient-red text-white hover:opacity-90 transition-opacity" asChild>
+                <Link to="/give">Donate</Link>
+              </Button>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              className={`lg:hidden p-2 rounded-lg transition-colors ${
+                isScrolled ? "text-foreground hover:bg-muted" : "text-white hover:bg-white/10"
+              }`}
+            >
+              {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </nav>
       </div>
 
@@ -142,9 +161,19 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-t border-border"
+            className="lg:hidden bg-background border-t border-border"
           >
             <div className="container mx-auto px-4 py-4">
+              <div className="flex justify-between items-center mb-6 px-4">
+                <span className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">Navigation</span>
+                <button
+                  onClick={toggleTheme}
+                  className="flex items-center gap-2 p-2 bg-muted rounded-lg text-foreground text-sm font-medium"
+                >
+                  {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+                  {theme === "dark" ? "Light Mode" : "Dark Mode"}
+                </button>
+              </div>
               {navLinks.map((link) => (
                 <div key={link.name}>
                   <Link

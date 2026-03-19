@@ -62,7 +62,7 @@ export function EventsSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className={`group bg-white rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:!shadow-[0_12px_24px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 ${
+                  className={`group bg-card border border-border rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:!shadow-[0_12px_24px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 ${
                     event.featured ? "border-l-4 border-l-red-300" : ""
                   }`}
                 >
@@ -127,7 +127,7 @@ export function EventsSection() {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:!shadow-[0_10px_20px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 cursor-pointer group"
+                  className="bg-card border border-border rounded-xl p-5 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:!shadow-[0_10px_20px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 cursor-pointer group"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div>

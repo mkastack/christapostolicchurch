@@ -70,7 +70,7 @@ export function WelcomeSection() {
             ].map((feature, index) => (
               <div
                 key={feature.title}
-                className="group flex gap-4 p-5 bg-white rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:!shadow-[0_12px_24px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 cursor-default"
+                className="group flex gap-4 p-5 bg-card border border-border rounded-2xl shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:!shadow-[0_12px_24px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 cursor-default"
               >
                 <div className="shrink-0">
                   <div className="w-14 h-14 rounded-xl bg-church-gold/10 flex items-center justify-center transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-[1px] group-hover:bg-church-gold/20 group-hover:shadow-md group-hover:shadow-black/5">

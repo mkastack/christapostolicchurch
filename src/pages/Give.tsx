@@ -81,7 +81,7 @@ export default function GivePage() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-white rounded-3xl p-12 shadow-card text-center"
+                  className="bg-card border border-border rounded-3xl p-12 shadow-card text-center"
                 >
                   <CheckCircle className="w-20 h-20 text-green-500 mx-auto mb-6" />
                   <h2 className="font-serif text-3xl font-bold text-foreground mb-4">
@@ -106,7 +106,7 @@ export default function GivePage() {
                 <motion.div
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="bg-white rounded-3xl p-8 sm:p-12 shadow-card"
+                  className="bg-card border border-border rounded-3xl p-8 sm:p-12 shadow-card"
                 >
                   <form onSubmit={handleSubmit} className="space-y-8">
                     {/* Giving Type */}
@@ -214,7 +214,7 @@ export default function GivePage() {
         </section>
 
         {/* Scripture */}
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-background">
           <div className="container mx-auto px-6 text-center">
             <blockquote className="max-w-2xl mx-auto">
               <p className="font-serif text-2xl text-foreground italic mb-4">
@@ -237,7 +237,7 @@ export default function GivePage() {
               <div className="absolute inset-0 bg-hero-overlay" />
             </div>
           <div className="container mx-auto px-6 relative">
-            <div className="group max-w-xl mx-auto bg-white rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 text-center relative z-10">
+            <div className="group max-w-xl mx-auto bg-card border border-border rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 text-center relative z-10">
               <Building className="w-12 h-12 text-church-red mx-auto mb-4 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5" />
               <h3 className="font-serif text-xl font-bold text-foreground mb-4 group-hover:text-church-red transition-colors">
                 Bank Transfer Details
