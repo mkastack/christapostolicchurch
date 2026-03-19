@@ -119,7 +119,7 @@ export function HeroSection() {
                 <p className="text-white/90 text-lg md:text-xl italic max-w-2xl mx-auto">
                   "{bibleVerses[currentVerse].verse}"
                 </p>
-                <p className="text-church-red font-medium mt-2">
+                <p className="text-church-brown font-semibold mt-2 drop-shadow-sm">
                   — {bibleVerses[currentVerse].reference}
                 </p>
               </motion.div>

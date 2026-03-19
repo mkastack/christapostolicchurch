@@ -83,6 +83,7 @@ export default {
           "red-dark": "hsl(var(--church-red-dark))",
           cream: "hsl(var(--church-cream))",
           "warm-white": "hsl(var(--church-warm-white))",
+          brown: "#C19A6B", // Lighter Fallow brown for visibility on dark backgrounds
         },
       },
       borderRadius: {
