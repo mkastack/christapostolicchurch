@@ -298,7 +298,7 @@ export default function PrayerPage() {
               viewport={{ once: true }}
               className="text-center mb-14"
             >
-              <span className="inline-block px-4 py-1.5 bg-white/10 text-church-red rounded-full text-sm font-medium mb-4">
+              <span className="inline-block px-4 py-1.5 bg-white/10 text-white rounded-full text-sm font-medium mb-4">
                 Praise Reports
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
