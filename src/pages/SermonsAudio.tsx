@@ -157,7 +157,7 @@ export default function AudioSermonsPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.05 }}
-                    className="bg-white rounded-2xl p-6 sm:p-8 shadow-soft hover:shadow-card transition-all duration-300 group cursor-pointer"
+                    className="bg-white rounded-2xl p-6 sm:p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_5px_15px_rgba(0,0,0,0.15)] hover:!-translate-y-[3px] transition-all duration-300 group cursor-pointer"
                   >
                     <div className="flex flex-col sm:flex-row gap-6">
                       <div className="shrink-0">

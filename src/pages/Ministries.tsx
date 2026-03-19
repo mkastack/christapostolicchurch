@@ -105,18 +105,18 @@ export default function MinistriesPage() {
                   transition={{ duration: 0.5 }}
                   className="scroll-mt-32"
                 >
-                  <div className={`bg-white rounded-3xl overflow-hidden shadow-soft ${
+                  <div className={`group bg-white rounded-3xl overflow-hidden shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 ${
                     index % 2 === 0 ? "" : "lg:flex-row-reverse"
                   }`}>
                     <div className="grid lg:grid-cols-2">
                       <div className={`p-8 sm:p-12 ${index % 2 === 0 ? "" : "lg:order-2"}`}>
-                        <div className={`w-16 h-16 rounded-2xl ${ministry.color} flex items-center justify-center mb-6`}>
-                          <ministry.icon className="w-8 h-8 text-white" />
+                        <div className={`w-16 h-16 rounded-2xl ${ministry.color} flex items-center justify-center mb-6 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-black/10`}>
+                          <ministry.icon className="w-8 h-8 text-white transition-all duration-300 transform group-hover:drop-shadow-md" />
                         </div>
-                        <h2 className="font-serif text-3xl font-bold text-foreground mb-4">
+                        <h2 className="font-serif text-2xl font-bold text-foreground mb-3">
                           {ministry.name}
                         </h2>
-                        <p className="text-muted-foreground text-lg mb-6">
+                        <p className="text-muted-foreground text-sm mb-6 text-justify leading-tight">
                           {ministry.description}
                         </p>
                         <div className="mb-8">

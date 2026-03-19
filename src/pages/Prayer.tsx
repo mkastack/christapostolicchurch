@@ -91,7 +91,7 @@ export default function PrayerPage() {
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
                 We're Here to Pray With You
               </h1>
-              <p className="text-white/80 text-lg">
+              <p className="text-white/80 text-sm leading-tight max-w-2xl mx-auto">
                 Submit your prayer request and share your testimony. Our prayer team is ready to stand with you in faith.
               </p>
             </motion.div>
@@ -109,7 +109,7 @@ export default function PrayerPage() {
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 rounded-xl bg-church-gold/10 flex items-center justify-center">
-                    <MessageSquare className="w-6 h-6 text-red-500" />
+                    <MessageSquare className="w-6 h-6 text-church-red" />
                   </div>
                   <h2 className="font-serif text-3xl font-bold text-foreground">
                     Prayer Request
@@ -205,7 +205,7 @@ export default function PrayerPage() {
               >
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 rounded-xl bg-church-gold/10 flex items-center justify-center">
-                    <Heart className="w-6 h-6 text-red-500" />
+                    <Heart className="w-6 h-6 text-church-red" />
                   </div>
                   <h2 className="font-serif text-3xl font-bold text-foreground">
                     Share Testimony
@@ -298,7 +298,7 @@ export default function PrayerPage() {
               viewport={{ once: true }}
               className="text-center mb-14"
             >
-              <span className="inline-block px-4 py-1.5 bg-white/10 text-red-500 rounded-full text-sm font-medium mb-4">
+              <span className="inline-block px-4 py-1.5 bg-white/10 text-church-red rounded-full text-sm font-medium mb-4">
                 Praise Reports
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white">
@@ -314,7 +314,7 @@ export default function PrayerPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-hero-overlay rounded-2xl p-6 shadow-soft"
+                  className="bg-hero-overlay rounded-2xl p-6 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_5px_15px_rgba(0,0,0,0.15)] hover:!-translate-y-[3px] transition-all duration-300"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
@@ -322,10 +322,10 @@ export default function PrayerPage() {
                     </div>
                     <div>
                       <p className="font-semibold text-white">{testimony.name}</p>
-                      <p className="text-sm text-red-500">{testimony.date}</p>
+                      <p className="text-sm text-church-red">{testimony.date}</p>
                     </div>
                   </div>
-                  <p className="text-white italic">"{testimony.testimony}"</p>
+                  <p className="text-white italic text-sm leading-tight">"{testimony.testimony}"</p>
                 </motion.div>
               ))}
             </div>

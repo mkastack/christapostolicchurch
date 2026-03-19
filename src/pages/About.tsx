@@ -80,19 +80,19 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground mb-6">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-foreground mb-4">
                   Our History
                 </h2>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-muted-foreground mb-4 text-justify text-sm leading-tight">
                   Christ Apostolic Church International has a rich heritage spanning decades of faithful 
                   service to God and community. Our Bubiashie Central assembly stands as a beacon of 
                   hope in the heart of Accra, Ghana.
                 </p>
-                <p className="text-muted-foreground mb-4">
+                <p className="text-muted-foreground mb-4 text-justify text-sm leading-tight">
                   Founded on the principles of prayer, faith, and evangelism, we have grown from a 
                   small gathering to a vibrant congregation serving hundreds of families.
                 </p>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-justify text-sm leading-tight">
                   Today, we continue to build on the foundation laid by our founders, reaching new 
                   generations with the timeless message of the Gospel.
                 </p>
@@ -109,8 +109,8 @@ export default function AboutPage() {
                   { icon: Heart, label: "50+", desc: "Outreach Programs" },
                   { icon: BookOpen, label: "6", desc: "Active Ministries" },
                 ].map((stat) => (
-                  <div key={stat.label} className="bg-church-cream rounded-2xl p-6 text-center">
-                    <stat.icon className="w-8 h-8 text-red-500 mx-auto mb-3" />
+                  <div key={stat.label} className="group bg-church-cream rounded-2xl p-6 text-center hover:bg-white hover:shadow-2xl hover:scale-105 hover:!-translate-y-2 transition-all duration-300">
+                    <stat.icon className="w-8 h-8 text-church-red mx-auto mb-3 transition-transform duration-300 group-hover:scale-110" />
                     <p className="font-serif text-3xl font-bold text-foreground">{stat.label}</p>
                     <p className="text-muted-foreground text-sm">{stat.desc}</p>
                   </div>
@@ -125,32 +125,32 @@ export default function AboutPage() {
           <div className="container mx-auto px-4">
             <div className="grid md:grid-cols-2 gap-8">
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
+                className="group bg-white rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300"
               >
-                <div className="w-14 h-14 rounded-xl bg-church-gold/10 flex items-center justify-center mb-5">
-                  <Target className="w-7 h-7 text-red-500" />
+                <div className="w-14 h-14 rounded-xl bg-church-gold/10 flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 group-hover:bg-church-gold/20">
+                  <Target className="w-7 h-7 text-church-red" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Vision</h3>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-justify">
                   To be a Spirit-filled, Christ-centered community that transforms lives, 
                   builds strong families, and impacts nations with the Gospel of Jesus Christ.
                 </p>
               </motion.div>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="bg-white rounded-2xl p-8 shadow-soft"
+                className="group bg-white rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300"
               >
-                <div className="w-14 h-14 rounded-xl bg-church-gold/10 flex items-center justify-center mb-5">
-                  <Heart className="w-7 h-7 text-red-500" />
+                <div className="w-14 h-14 rounded-xl bg-church-gold/10 flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 group-hover:bg-church-gold/20">
+                  <Heart className="w-7 h-7 text-church-red" />
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Mission</h3>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground text-justify">
                   To worship God, win souls, disciple believers, and demonstrate the love of 
                   Christ through service to our community and beyond.
                 </p>
@@ -194,7 +194,7 @@ export default function AboutPage() {
               viewport={{ once: true }}
               className="text-center mb-14"
             >
-              <span className="inline-block px-4 py-1.5 bg-red-500 text-white rounded-full text-sm font-medium mb-4">
+              <span className="inline-block px-4 py-1.5 bg-gradient-red text-white rounded-full text-sm font-medium mb-4">
                 Our Leadership
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground">
@@ -206,11 +206,11 @@ export default function AboutPage() {
               {leaders.map((leader, index) => (
                 <motion.div
                   key={leader.name}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-2xl overflow-hidden shadow-soft text-center"
+                  className="group bg-white rounded-2xl overflow-hidden shadow-[0_3px_10_rgba(0,0,0,0.08)] hover:!shadow-[0_15px_30px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 text-center"
                 >
                   <div className="aspect-square overflow-hidden">
                     <img
@@ -223,7 +223,7 @@ export default function AboutPage() {
                     <h3 className="font-serif font-semibold text-lg text-foreground">
                       {leader.name}
                     </h3>
-                    <p className="text-red-500 text-sm">{leader.role}</p>
+                    <p className="text-church-red text-sm">{leader.role}</p>
                   </div>
                 </motion.div>
               ))}

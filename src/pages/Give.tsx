@@ -62,10 +62,10 @@ export default function GivePage() {
               <span className="inline-block px-4 py-1.5 bg-white/10 text-white rounded-full text-sm font-medium mb-4">
                 Give Online
               </span>
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+              <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
                 Partner with Us in Kingdom Work
               </h1>
-              <p className="text-white/80 text-lg">
+              <p className="text-white/80 text-sm leading-tight text-justify max-w-2xl mx-auto">
                 Your generous giving enables us to spread the Gospel, support missions, 
                 and transform lives. Every gift makes a difference.
               </p>
@@ -120,16 +120,16 @@ export default function GivePage() {
                             key={type.id}
                             type="button"
                             onClick={() => setSelectedType(type.id)}
-                            className={`p-4 rounded-xl border-2 text-left transition-all ${
+                            className={`group p-4 rounded-xl border-2 text-left transition-all duration-300 hover:!-translate-y-[3px] hover:shadow-lg ${
                               selectedType === type.id
-                                ? "border-red-500 bg-church-gold/5"
+                                ? "border-church-red bg-church-gold/5 shadow-md"
                                 : "border-border hover:border-red-200"
                             }`}
                           >
-                            <type.icon className={`w-6 h-6 mb-2 ${
-                              selectedType === type.id ? "text-muted-foreground" : "text-muted-foreground"
+                            <type.icon className={`w-6 h-6 mb-2 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 ${
+                              selectedType === type.id ? "text-church-red" : "text-muted-foreground"
                             }`} />
-                            <p className="font-semibold text-foreground">{type.label}</p>
+                            <p className="font-semibold text-foreground transition-colors group-hover:text-church-red">{type.label}</p>
                             <p className="text-xs text-muted-foreground">{type.description}</p>
                           </button>
                         ))}
@@ -183,23 +183,23 @@ export default function GivePage() {
                             key={method.id}
                             type="button"
                             onClick={() => setSelectedMethod(method.id)}
-                            className={`p-4 rounded-xl border-2 text-center transition-all ${
+                            className={`group p-4 rounded-xl border-2 text-center transition-all duration-300 hover:!-translate-y-[3px] hover:scale-[1.005] hover:shadow-lg ${
                               selectedMethod === method.id
-                                ? "border-red-500 bg-church-gold/5"
+                                ? "border-church-red bg-church-gold/5 shadow-md"
                                 : "border-border hover:border-red-200"
                             }`}
                           >
-                            <method.icon className={`w-6 h-6 mx-auto mb-2 ${
-                              selectedMethod === method.id ? "text-muted-foreground" : "text-muted-foreground"
+                            <method.icon className={`w-6 h-6 mx-auto mb-2 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 ${
+                              selectedMethod === method.id ? "text-church-red" : "text-muted-foreground"
                             }`} />
-                            <p className="text-sm font-medium text-foreground">{method.label}</p>
+                            <p className="text-sm font-medium text-foreground group-hover:text-church-red transition-colors">{method.label}</p>
                           </button>
                         ))}
                       </div>
                     </div>
 
                     {/* Submit */}
-                    <Button type="submit" size="xl" className="w-full bg-red-500 text-white hover:text-white/10 hover:text-white font-semibold">
+                    <Button type="submit" size="xl" className="w-full bg-gradient-red text-white hover:opacity-90 font-semibold">
                       Give ₵{amount || "0"}
                     </Button>
 
@@ -221,7 +221,7 @@ export default function GivePage() {
                 "Each of you should give what you have decided in your heart to give, 
                 not reluctantly or under compulsion, for God loves a cheerful giver."
               </p>
-              <cite className="text-red-500 font-medium">— 2 Corinthians 9:7</cite>
+              <cite className="text-church-red font-medium">— 2 Corinthians 9:7</cite>
             </blockquote>
           </div>
         </section>
@@ -237,12 +237,12 @@ export default function GivePage() {
               <div className="absolute inset-0 bg-hero-overlay" />
             </div>
           <div className="container mx-auto px-6 relative">
-            <div className="max-w-xl mx-auto bg-transparent rounded-2xl p-8 shadow-soft text-center">
-              <Building className="w-12 h-12 text-red-500 mx-auto mb-4" />
-              <h3 className="font-serif text-xl font-bold text-foreground mb-4 text-white">
+            <div className="group max-w-xl mx-auto bg-white rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 text-center relative z-10">
+              <Building className="w-12 h-12 text-church-red mx-auto mb-4 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5" />
+              <h3 className="font-serif text-xl font-bold text-foreground mb-4 group-hover:text-church-red transition-colors">
                 Bank Transfer Details
               </h3>
-              <div className="space-y-2 text-muted-foreground text-white">
+              <div className="space-y-2 text-muted-foreground">
                 <p><strong>Bank:</strong> Ghana Commercial Bank</p>
                 <p><strong>Account Name:</strong> Christ Apostolic Church International</p>
                 <p><strong>Account Number:</strong> XXXX-XXXX-XXXX</p>

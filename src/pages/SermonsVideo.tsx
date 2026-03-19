@@ -164,7 +164,7 @@ export default function VideoSermonsPage() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="group bg-white rounded-2xl shadow-soft hover:shadow-card transition-all duration-300 overflow-hidden"
+                    className="group bg-white rounded-2xl shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_5px_15px_rgba(0,0,0,0.15)] hover:!-translate-y-[3px] transition-all duration-300 overflow-hidden"
                   >
                     <div className="relative overflow-hidden aspect-video">
                       <img

@@ -79,7 +79,7 @@ export default function ContactPage() {
                 <div className="space-y-6 mb-10">
                   <div className="flex gap-4">
                     <div className="w-12 h-12 rounded-xl bg-church-gold/10 flex items-center justify-center shrink-0">
-                      <MapPin className="w-6 h-6 text-red-500" />
+                      <MapPin className="w-6 h-6 text-church-red" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground mb-1">Address</h4>
@@ -92,7 +92,7 @@ export default function ContactPage() {
 
                   <div className="flex gap-4">
                     <div className="w-12 h-12 rounded-xl bg-church-gold/10 flex items-center justify-center shrink-0">
-                      <Phone className="w-6 h-6 text-red-500" />
+                      <Phone className="w-6 h-6 text-church-red" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground mb-1">Phone</h4>
@@ -103,7 +103,7 @@ export default function ContactPage() {
 
                   <div className="flex gap-4">
                     <div className="w-12 h-12 rounded-xl bg-church-gold/10 flex items-center justify-center shrink-0">
-                      <Mail className="w-6 h-6 text-red-500" />
+                      <Mail className="w-6 h-6 text-church-red" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground mb-1">Email</h4>
@@ -113,7 +113,7 @@ export default function ContactPage() {
 
                   <div className="flex gap-4">
                     <div className="w-12 h-12 rounded-xl bg-church-gold/10 flex items-center justify-center shrink-0">
-                      <Clock className="w-6 h-6 text-red-500" />
+                      <Clock className="w-6 h-6 text-church-red" />
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground mb-1">Service Times</h4>
@@ -159,7 +159,7 @@ export default function ContactPage() {
                 </h2>
 
                 {submitted ? (
-                  <div className="bg-white rounded-2xl p-12 shadow-soft text-center">
+                  <div className="bg-white rounded-2xl p-12 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_5px_15px_rgba(0,0,0,0.15)] hover:!-translate-y-[3px] transition-all duration-300 text-center">
                     <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
                     <h3 className="font-serif text-xl font-bold text-foreground mb-2">
                       Message Sent!
@@ -178,7 +178,7 @@ export default function ContactPage() {
                     </Button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-soft space-y-6">
+                  <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-8 shadow-[0_3px_10px_rgba(0,0,0,0.08)] hover:!shadow-[0_5px_15px_rgba(0,0,0,0.15)] hover:!-translate-y-[3px] transition-all duration-300 space-y-6">
                     <div className="grid sm:grid-cols-2 gap-6">
                       <div>
                         <label className="block text-sm font-medium text-foreground mb-2">
@@ -253,7 +253,7 @@ export default function ContactPage() {
                  {/* Map Placeholder */}
                 <div className="mt-10 bg-church-light-blue rounded-2xl h-64 flex items-center justify-center">
                   <div className="text-center">
-                    <MapPin className="w-12 h-20 text-red-500 mx-auto mb-3" />
+                    <MapPin className="w-12 h-20 text-church-red mx-auto mb-3" />
                     <p className="text-muted-foreground">Interactive map coming soon</p>
                   </div>
                 </div>

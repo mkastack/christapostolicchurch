@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import churchLogo from "/church-logo.png";
+import churchLogo from "/a059542ad7c3b522cceee8f4e710a798-removebg-preview.png";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -58,11 +58,11 @@ export function Navbar() {
             <img 
               src={churchLogo} 
               alt="Christ Apostolic Church International" 
-              className="h-14 w-14 object-contain"
+              className="h-12 w-12 object-contain"
             />
-            <div className={`hidden sm:block transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>
-              <span className="font-serif font-bold text-lg leading-tight block">Christ Apostolic Church</span>
-              <span className="text-xs font-medium opacity-80">International • Bubiashie Central</span>
+            <div className={`hidden sm:flex flex-col justify-center transition-colors duration-300 ${isScrolled ? "text-foreground" : "text-white"}`}>
+              <span className="font-serif font-bold text-base leading-none mb-0.5">Christ Apostolic Church</span>
+              <span className="text-[11px] font-medium opacity-90 leading-none">International Bubiashie Central</span>
             </div>
           </Link>
 
@@ -80,8 +80,8 @@ export function Navbar() {
                   className={`flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
                     location.pathname === link.path
                       ? isScrolled 
-                        ? "text-red-500 bg-church-gold/10" 
-                        : "text-red-500"
+                        ? "text-church-red bg-church-gold/10" 
+                        : "text-church-red"
                       : isScrolled
                         ? "text-foreground/80 hover:text-church-deep-blue hover:bg-muted"
                         : "text-white/90 hover:text-white hover:bg-white/10"
@@ -118,7 +118,7 @@ export function Navbar() {
 
           {/* CTA Button */}
           <div className="hidden lg:block">
-            <Button className="bg-red-500" asChild>
+            <Button className="bg-gradient-red text-white hover:opacity-90 transition-opacity" asChild>
               <Link to="/give">Donate</Link>
             </Button>
           </div>
