@@ -119,20 +119,44 @@ export const useContent = () => {
 const initialContent: SiteContent = {
   ministries: [
     {
-      id: "1",
+      id: "men",
       name: "Men's Ministry",
-      description: "Empowering men to be spiritual leaders in their homes and community.",
-      activities: ["Monthly Meetings", "Prayer Breakfasts"],
+      description: "Building strong men of faith and character through fellowship and the word.",
+      activities: ["Monthly Meetings", "Prayer Breakfasts", "Men's Fellowship"],
       iconName: "Users",
-      color: "blue"
+      color: "bg-blue-600"
     },
     {
-      id: "2",
+      id: "women",
       name: "Women's Ministry",
-      description: "Nurturing women in faith, fellowship, and service.",
-      activities: ["Weekly Bible Study", "Community Outreach"],
+      description: "Empowering women to serve, lead, and grow in their spiritual journey.",
+      activities: ["Weekly Bible Study", "Community Outreach", "Women's Conference"],
       iconName: "Heart",
-      color: "pink"
+      color: "bg-pink-600"
+    },
+    {
+      id: "youth",
+      name: "Youth Ministry",
+      description: "Equipping the next generation of leaders with biblical principles and purpose.",
+      activities: ["Youth Service", "Mentorship Programs", "Annual Camp"],
+      iconName: "Zap",
+      color: "bg-yellow-600"
+    },
+    {
+      id: "children",
+      name: "Children's Church",
+      description: "Nurturing children in the word of God in a fun and engaging environment.",
+      activities: ["Sunday School", "VBS", "Children's Day"],
+      iconName: "Baby",
+      color: "bg-green-600"
+    },
+    {
+      id: "evangelism",
+      name: "Evangelism",
+      description: "Spreading the Gospel of Jesus Christ to our community and beyond.",
+      activities: ["Street Preaching", "Tract Distribution", "Home Visits"],
+      iconName: "Globe",
+      color: "bg-red-600"
     }
   ],
   leaders: [
@@ -164,8 +188,42 @@ const initialContent: SiteContent = {
   mission: "To worship God, win souls, disciple believers, and demonstrate the love of Christ through service to our community and beyond.",
   welcomeText1: "Welcome to our spiritual home. We are a family of believers dedicated to worship, growth, and service.",
   welcomeText2: "Join us as we experience the power of God together in Bubiashie Central.",
-  events: [],
-  videoSermons: [],
+  events: [
+    {
+      id: 1,
+      title: "Annual Prophetic Conference",
+      date: "April 15-17, 2024",
+      time: "6:00 PM Daily",
+      location: "Main Auditorium",
+      description: "A transformative encounter with the Holy Spirit.",
+      category: "Special Event",
+      type: "Join Now",
+      featured: true
+    },
+    {
+      id: 2,
+      title: "Sunday Worship Service",
+      date: "Every Sunday",
+      time: "8:00 AM",
+      location: "Main Auditorium",
+      description: "Experience God's presence in atmosphere of worship.",
+      category: "Worship",
+      type: "Join Now",
+      featured: false
+    }
+  ],
+  videoSermons: [
+    {
+      id: 1,
+      title: "Walking in Divine Purpose",
+      preacher: "Rev. Seth Frimpong Agyekum",
+      date: "March 10, 2024",
+      duration: "45:00",
+      topic: "Purpose",
+      thumbnail: "src/assets/_MG_6481.jpg",
+      videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+    }
+  ],
   textSermons: [],
   heroImages: {
     home: "src/assets/_MG_6481.jpg",
@@ -194,7 +252,6 @@ const initialContent: SiteContent = {
   },
 };
 
-
 export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [content, setContent] = useState<SiteContent>(initialContent);
   const [isLoading, setIsLoading] = useState(true);
@@ -211,46 +268,61 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
       ]);
 
       const newContent: SiteContent = JSON.parse(JSON.stringify(initialContent));
+      let hasNewData = false;
 
-      if (sermonsRes.data) {
+      if (sermonsRes.data && sermonsRes.data.length > 0) {
         newContent.videoSermons = sermonsRes.data.map((s: any) => ({
           ...s,
           videoUrl: s.video_url
         }));
+        hasNewData = true;
       }
-      if (eventsRes.data) newContent.events = eventsRes.data;
-      if (leadersRes.data) newContent.leaders = leadersRes.data;
+
+      if (eventsRes.data && eventsRes.data.length > 0) {
+        newContent.events = eventsRes.data;
+        hasNewData = true;
+      }
+
+      if (leadersRes.data && leadersRes.data.length > 0) {
+        newContent.leaders = leadersRes.data;
+        hasNewData = true;
+      }
       
-      if (ministriesRes.data) {
+      if (ministriesRes.data && ministriesRes.data.length > 0) {
         newContent.ministries = ministriesRes.data.map((m: any) => ({
           ...m,
           iconName: m.icon_name || 'BookOpen'
         }));
+        hasNewData = true;
       }
 
-      if (settingsRes.data) {
+      if (settingsRes.data && settingsRes.data.length > 0) {
         settingsRes.data.forEach((setting: any) => {
           if (setting.key === 'hero_images') newContent.heroImages = { ...newContent.heroImages, ...setting.value };
           if (setting.key === 'contact_info') newContent.contactInfo = { ...newContent.contactInfo, ...setting.value };
           if (setting.key === 'bank_details') newContent.bankDetails = { ...newContent.bankDetails, ...setting.value };
           if (setting.key === 'about_text') {
-             newContent.history = setting.value.history || "";
-             newContent.vision = setting.value.vision || "";
-             newContent.mission = setting.value.mission || "";
-             newContent.welcomeText1 = setting.value.welcomeText1 || "";
-             newContent.welcomeText2 = setting.value.welcomeText2 || "";
-             newContent.beliefs = setting.value.beliefs || [];
+             newContent.history = setting.value.history || newContent.history;
+             newContent.vision = setting.value.vision || newContent.vision;
+             newContent.mission = setting.value.mission || newContent.mission;
+             newContent.welcomeText1 = setting.value.welcomeText1 || newContent.welcomeText1;
+             newContent.welcomeText2 = setting.value.welcomeText2 || newContent.welcomeText2;
+             newContent.beliefs = setting.value.beliefs || newContent.beliefs;
           }
         });
+        hasNewData = true;
       }
 
-      setContent(newContent);
+      if (hasNewData) {
+        setContent(newContent);
+      }
     } catch (error) {
       console.error("Error fetching content:", error);
     } finally {
       setIsLoading(false);
     }
   };
+
 
   useEffect(() => {
     fetchContent();
