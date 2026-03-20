@@ -117,43 +117,83 @@ export const useContent = () => {
 };
 
 const initialContent: SiteContent = {
-  ministries: [],
-  leaders: [],
-  beliefs: [],
-  history: "",
-  vision: "",
-  mission: "",
-  welcomeText1: "",
-  welcomeText2: "",
+  ministries: [
+    {
+      id: "1",
+      name: "Men's Ministry",
+      description: "Empowering men to be spiritual leaders in their homes and community.",
+      activities: ["Monthly Meetings", "Prayer Breakfasts"],
+      iconName: "Users",
+      color: "blue"
+    },
+    {
+      id: "2",
+      name: "Women's Ministry",
+      description: "Nurturing women in faith, fellowship, and service.",
+      activities: ["Weekly Bible Study", "Community Outreach"],
+      iconName: "Heart",
+      color: "pink"
+    }
+  ],
+  leaders: [
+    {
+      name: "Pastor James Mensah",
+      role: "General Overseer",
+      image: "src/assets/rev-seth-frimpong-agyekum.jpg"
+    },
+    {
+      name: "Elder Grace Owusu",
+      role: "Associate Pastor",
+      image: "src/assets/elder-ebenezer-sarpong.jpg"
+    },
+    {
+      name: "Deacon Samuel Asante",
+      role: "Church Administrator",
+      image: "src/assets/elder-samuel-tettey.jpg"
+    }
+  ],
+  beliefs: [
+    "We believe in one God, eternally existent in three persons: Father, Son, and Holy Spirit.",
+    "We believe in the deity of our Lord Jesus Christ, His virgin birth, His sinless life, His miracles.",
+    "We believe in the present ministry of the Holy Spirit, by whose indwelling the Christian is enabled to live a godly life.",
+    "We believe in the resurrection of both the saved and the lost.",
+    "We believe in the spiritual unity of believers in our Lord Jesus Christ."
+  ],
+  history: "Christ Apostolic Church International has a rich heritage spanning decades of faithful service to God and community. Our Bubiashie Central assembly stands as a beacon of hope in the heart of Accra, Ghana. Founded on the principles of prayer, faith, and evangelism, we have grown from a small gathering to a vibrant congregation serving hundreds of families.",
+  vision: "To be a Spirit-filled, Christ-centered community that transforms lives, builds strong families, and impacts nations with the Gospel of Jesus Christ.",
+  mission: "To worship God, win souls, disciple believers, and demonstrate the love of Christ through service to our community and beyond.",
+  welcomeText1: "Welcome to our spiritual home. We are a family of believers dedicated to worship, growth, and service.",
+  welcomeText2: "Join us as we experience the power of God together in Bubiashie Central.",
   events: [],
   videoSermons: [],
   textSermons: [],
   heroImages: {
-    home: "",
-    about: "",
-    ministries: "",
-    events: "",
-    sermons: "",
+    home: "src/assets/_MG_6481.jpg",
+    about: "src/assets/_MG_6481.jpg",
+    ministries: "src/assets/_MG_6481.jpg",
+    events: "src/assets/_MG_6481.jpg",
+    sermons: "src/assets/_MG_6481.jpg",
   },
   contactInfo: {
-    phone1: "",
-    phone2: "",
-    email: "",
-    address: "",
+    phone1: "+233 12 345 6789",
+    phone2: "+233 98 765 4321",
+    email: "info@cacibubiashie.org",
+    address: "Bubiashie, Accra, Ghana",
     locationLink: "#",
     serviceTimes: {
-      sunday: "",
-      wednesday: "",
-      friday: "",
+      sunday: "8:00 AM",
+      wednesday: "6:00 PM",
+      friday: "7:00 PM",
     },
   },
   bankDetails: {
-    bankName: "",
-    accountName: "",
-    accountNumber: "",
-    branch: "",
+    bankName: "Commercial Bank",
+    accountName: "CACI Bubiashie Central",
+    accountNumber: "1234567890",
+    branch: "Bubiashie",
   },
 };
+
 
 export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [content, setContent] = useState<SiteContent>(initialContent);

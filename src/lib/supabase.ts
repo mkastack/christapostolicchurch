@@ -22,29 +22,33 @@ try {
 } catch (error) {
   console.error("Supabase client initialization failed:", error);
   // Create a functional mock to prevent app crashes during setup
+  const mockResult = { data: null, error: null };
+  const mockQueryBuilder = {
+    select: () => mockQueryBuilder,
+    insert: () => mockQueryBuilder,
+    update: () => mockQueryBuilder,
+    upsert: () => mockQueryBuilder,
+    delete: () => mockQueryBuilder,
+    eq: () => mockQueryBuilder,
+    order: () => mockQueryBuilder,
+    single: () => Promise.resolve(mockResult),
+    then: (resolve: any) => resolve(mockResult),
+  };
+
   supabase_client = {
-    from: () => ({
-      select: () => ({
-        order: () => ({
-          order: () => Promise.resolve({ data: [], error: null }),
-          single: () => Promise.resolve({ data: null, error: null })
-        }),
-        eq: () => ({
-          single: async () => ({ data: null, error: null })
-        }),
-        single: async () => ({ data: null, error: null })
-      }),
-      upsert: async () => ({ error: null }),
-      insert: async () => ({ error: null }),
-      delete: () => ({ eq: () => Promise.resolve({ error: null }) })
-    }),
+    from: () => mockQueryBuilder,
     storage: {
       from: () => ({
         upload: async () => ({ data: null, error: { message: "Storage not configured" } }),
         getPublicUrl: () => ({ data: { publicUrl: "" } })
       })
+    },
+    auth: {
+      getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } })
     }
   } as any;
+
 }
 
 export const supabase = supabase_client;
