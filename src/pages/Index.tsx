@@ -6,13 +6,16 @@ import { SermonsSection } from "@/components/home/SermonsSection";
 import { EventsSection } from "@/components/home/EventsSection";
 import { MinistriesSection } from "@/components/home/MinistriesSection";
 import { GiveSection } from "@/components/home/GiveSection";
+import { useContent } from "@/context/ContentContext";
 
 const Index = () => {
+  const { content } = useContent();
+
   return (
     <div className="min-h-screen">
       <Navbar />
       <main>
-        <HeroSection />
+        <HeroSection image={content.heroImages.home} />
         <WelcomeSection />
         <SermonsSection />
         <EventsSection />

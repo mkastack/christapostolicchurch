@@ -2,68 +2,52 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Calendar, MapPin, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const upcomingEvents = [
-  {
-    id: 1,
-    title: "Youth Fellowship Night",
-    date: "Jan 10, 2026",
-    time: "5:00 PM",
-    location: "Youth Hall",
-    description: "An evening of worship, games, and fellowship for young people.",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "Marriage Enrichment Seminar",
-    date: "Jan 17, 2026",
-    time: "9:00 AM - 2:00 PM",
-    location: "Conference Room",
-    description: "Strengthen your marriage with biblical principles and practical guidance.",
-    featured: false,
-  },
-];
-
-const announcements = [
-  {
-    id: 1,
-    title: "Choir Auditions Open",
-    date: "Jan 15, 2026",
-    category: "Ministry",
-  },
-];
+import { useContent } from "@/context/ContentContext";
 
 export function EventsSection() {
+  const { content } = useContent();
+  const upcomingEvents = content.events.slice(0, 2);
+  const announcements = [
+    {
+      id: 1,
+      title: "Choir Auditions Open",
+      date: "Jan 15, 2026",
+      category: "Ministry",
+    },
+  ];
+
   return (
-    <section className="py-20 lg:py-28 bg-church-light-blue">
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-3 gap-12">
+    <section className="py-24 lg:py-32 bg-church-light-blue/30 relative">
+      <div className="absolute top-1/2 left-0 w-64 h-64 bg-church-red/5 blur-3xl rounded-full -translate-x-1/2 pointer-events-none" />
+      
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid lg:grid-cols-3 gap-12 lg:gap-16">
           {/* Events Column */}
           <div className="lg:col-span-2">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="mb-10"
+              className="mb-12"
             >
               <span className="inline-block px-4 py-1.5 bg-church-gold/10 text-church-red rounded-full text-sm font-medium mb-4">
                 Upcoming Events
               </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-foreground">
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground">
                 Join Our Community Activities
               </h2>
             </motion.div>
-
+ 
             <div className="space-y-6">
               {upcomingEvents.map((event, index) => (
                 <motion.div
                   key={event.id}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className={`group bg-card border border-border rounded-2xl p-6 shadow-[0_2px_8px_rgba(0,0,0,0.05)] hover:!shadow-[0_12px_24px_rgba(0,0,0,0.1)] hover:!-translate-y-[3px] hover:scale-[1.005] transition-all duration-300 ${
-                    event.featured ? "border-l-4 border-l-red-300" : ""
+                  transition={{ delay: index * 0.1, duration: 0.5 }}
+                  className={`group bg-card border border-border rounded-2xl p-8 shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:!shadow-[0_20px_40px_rgba(0,0,0,0.1)] hover:!-translate-y-[5px] hover:scale-[1.01] transition-all duration-500 ${
+                    event.featured ? "border-l-4 border-l-church-red" : ""
                   }`}
                 >
                   {event.featured && (

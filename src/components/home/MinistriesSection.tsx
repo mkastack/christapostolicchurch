@@ -1,47 +1,16 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Users, Heart, Music, BookOpen, Globe, Mic } from "lucide-react";
+import { Users, Heart, Music, BookOpen, Globe, Mic, LucideIcon } from "lucide-react";
+import { useContent } from "@/context/ContentContext";
 
-const ministries = [
-  {
-    id: "men",
-    name: "Men's Ministry",
-    description: "Empowering men to lead with faith and integrity",
-    icon: Users,
-  },
-  {
-    id: "women",
-    name: "Women's Ministry",
-    description: "Building strong women of virtue and prayer",
-    icon: Heart,
-  },
-  {
-    id: "youth",
-    name: "Youth Ministry",
-    description: "Inspiring the next generation for Christ",
-    icon: Music,
-  },
-  {
-    id: "children",
-    name: "Children's Church",
-    description: "Teaching kids the foundations of faith",
-    icon: BookOpen,
-  },
-  {
-    id: "evangelism",
-    name: "Evangelism",
-    description: "Spreading the Gospel to all nations",
-    icon: Globe,
-  },
-  {
-    id: "media",
-    name: "Media Team",
-    description: "Reaching the world through technology",
-    icon: Mic,
-  },
-];
+const iconMap: Record<string, LucideIcon> = {
+  Users, Heart, Music, BookOpen, Globe, Mic
+};
 
 export function MinistriesSection() {
+  const { content } = useContent();
+  const ministries = content.ministries;
+
   return (
     <section className="py-20 lg:py-28 bg-background">
       <div className="container mx-auto px-6">
@@ -78,13 +47,17 @@ export function MinistriesSection() {
                 to={`/ministries#${ministry.id}`}
                 className="block group h-full"
               >
-                <div className="relative h-full bg-church-cream rounded-2xl p-8 transition-all duration-300 group-hover:bg-church-deep-blue group-hover:!shadow-[0_20px_40px_rgba(0,0,0,0.12)] group-hover:!-translate-y-[3px] group-hover:scale-[1.005] overflow-hidden shadow-[0_3px_10px_rgba(0,0,0,0.08)]">
-                  {/* Decorative Circle */}
-                  <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-church-gold/10 group-hover:bg-white/10 transition-colors" />
+                <div className="relative h-full bg-card rounded-2xl p-8 transition-all duration-500 group-hover:bg-church-deep-blue group-hover:!shadow-[0_30px_60px_rgba(0,0,0,0.15)] group-hover:!-translate-y-[8px] group-hover:scale-[1.02] overflow-hidden border border-border group-hover:border-white/10 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+                  {/* Decorative Elements */}
+                  <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-church-gold/5 group-hover:bg-white/5 transition-colors duration-500" />
+                  <div className="absolute -bottom-10 -left-10 w-24 h-24 rounded-full bg-church-red/5 group-hover:bg-white/5 transition-colors duration-500" />
                   
-                  <div className="relative">
-                    <div className="w-14 h-14 rounded-xl bg-church-gold/10 group-hover:bg-white/10 flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-105 group-hover:-translate-y-0.5 active:scale-95 group-hover:shadow-lg group-hover:shadow-black/5">
-                      <ministry.icon className="w-7 h-7 text-church-red group-hover:text-white transition-all duration-300 transform group-hover:drop-shadow-sm" />
+                  <div className="relative z-10">
+                    <div className="w-16 h-16 rounded-2xl bg-church-gold/10 group-hover:bg-white/10 flex items-center justify-center mb-6 transition-all duration-500 group-hover:scale-110 group-hover:-rotate-3 group-hover:shadow-xl group-hover:shadow-black/20">
+                      {(() => {
+                        const Icon = iconMap[ministry.iconName] || Users;
+                        return <Icon className="w-8 h-8 text-church-red group-hover:text-white transition-all duration-500" />;
+                      })()}
                     </div>
                     <h3 className="font-serif font-semibold text-xl text-foreground group-hover:text-white mb-2 transition-colors">
                       {ministry.name}

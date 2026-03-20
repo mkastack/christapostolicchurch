@@ -1,62 +1,20 @@
 import { motion } from "framer-motion";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Users, Heart, Music, BookOpen, Globe, Mic, Baby, Briefcase } from "lucide-react";
+import { Users, Heart, Music, BookOpen, Globe, Mic, Baby, Briefcase, LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-church.jpg";
+import mediaTechnicalImage from "@/assets/_MG_6481.jpg";
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
-const ministries = [
-  {
-    id: "men",
-    name: "Men's Ministry",
-    description: "Empowering men to lead with faith, integrity, and purpose. Our men's fellowship provides biblical teaching, mentorship, and support for men of all ages.",
-    activities: ["Monthly Men's Breakfast", "Bible Study Groups", "Mentorship Program", "Community Outreach"],
-    icon: Briefcase,
-    color: "bg-blue-500",
-  },
-  {
-    id: "women",
-    name: "Women's Ministry",
-    description: "Building strong women of virtue, prayer, and purpose. We nurture spiritual growth through fellowship, teaching, and service.",
-    activities: ["Women's Fellowship", "Prayer Meetings", "Annual Conference", "Skill Development"],
-    icon: Heart,
-    color: "bg-pink-500",
-  },
-  {
-    id: "youth",
-    name: "Youth Ministry",
-    description: "Inspiring and equipping the next generation for Christ. Our youth programs engage teenagers and young adults with relevant, spirit-filled activities.",
-    activities: ["Friday Youth Night", "Youth Camp", "Drama & Music", "Leadership Training"],
-    icon: Music,
-    color: "bg-purple-500",
-  },
-  {
-    id: "children",
-    name: "Children's Church",
-    description: "Teaching children the foundations of faith in fun and engaging ways. Every Sunday, children experience worship, Bible stories, and activities designed for them.",
-    activities: ["Sunday School", "Vacation Bible School", "Children's Choir", "Family Events"],
-    icon: Baby,
-    color: "bg-green-500",
-  },
-  {
-    id: "evangelism",
-    name: "Evangelism & Missions",
-    description: "Spreading the Gospel to our community and beyond. We organize outreaches, mission trips, and community service to share Christ's love.",
-    activities: ["Street Evangelism", "Hospital Visits", "Prison Ministry", "Mission Trips"],
-    icon: Globe,
-    color: "bg-orange-500",
-  },
-  {
-    id: "media",
-    name: "Media & Technical",
-    description: "Using technology to extend our reach and enhance worship. Our media team handles sound, video, livestreaming, and digital communication.",
-    activities: ["Live Streaming", "Sound & Lighting", "Social Media", "Video Production"],
-    icon: Mic,
-    color: "bg-cyan-500",
-  },
-];
+const iconMap: Record<string, LucideIcon> = {
+  Users, Heart, Music, BookOpen, Globe, Mic, Baby, Briefcase
+};
 
 export default function MinistriesPage() {
+  const { content } = useContent();
+  const ministries = content.ministries;
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -65,7 +23,7 @@ export default function MinistriesPage() {
         <section className="pt-32 pb-20 bg-gradient-holy text-white relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
+              src={resolveImage(content.heroImages.ministries)}
               alt="Church sanctuary"
               className="w-full h-full object-cover"
             />
@@ -111,7 +69,10 @@ export default function MinistriesPage() {
                     <div className="grid lg:grid-cols-2">
                       <div className={`p-8 sm:p-12 ${index % 2 === 0 ? "" : "lg:order-2"}`}>
                         <div className={`w-16 h-16 rounded-2xl ${ministry.color} flex items-center justify-center mb-6 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1 group-hover:shadow-lg group-hover:shadow-black/10`}>
-                          <ministry.icon className="w-8 h-8 text-white transition-all duration-300 transform group-hover:drop-shadow-md" />
+                          {(() => {
+                            const Icon = iconMap[ministry.iconName] || Users;
+                            return <Icon className="w-8 h-8 text-white transition-all duration-300 transform group-hover:drop-shadow-md" />;
+                          })()}
                         </div>
                         <h2 className="font-serif text-2xl font-bold text-foreground mb-3">
                           {ministry.name}
@@ -135,8 +96,8 @@ export default function MinistriesPage() {
                       <div className="relative">
                         <div className="absolute inset-0">
                           <img
-                            src={heroImage}
-                            alt="Church sanctuary"
+                            src={resolveImage(ministry.image || content.heroImages.ministries)}
+                            alt={ministry.name}
                             className="w-full h-full object-cover"
                           />
                           <div className="absolute inset-0 bg-black/40" />

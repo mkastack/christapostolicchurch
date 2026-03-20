@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Play, BookOpen, Calendar, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-church.jpg";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 const bibleVerses = [
   {
@@ -25,7 +26,9 @@ const bibleVerses = [
   },
 ];
 
-export function HeroSection() {
+export function HeroSection({ image }: { image?: string }) {
+  const { content } = useContent();
+  const displayImage = image || content.heroImages.home;
   const [currentVerse, setCurrentVerse] = useState(0);
   const { scrollToSection } = useSmoothScroll();
 
@@ -50,7 +53,7 @@ export function HeroSection() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src={heroImage}
+          src={resolveImage(displayImage)}
           alt="Church sanctuary"
           className="w-full h-full object-cover"
         />

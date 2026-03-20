@@ -6,7 +6,8 @@ import { Heart, Gift, CreditCard, Smartphone, Building, CheckCircle } from "luci
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import heroImage from "@/assets/hero-church.jpg";
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 const givingTypes = [
   { id: "tithe", label: "Tithe", icon: Heart, description: "Honor God with your firstfruits" },
@@ -22,6 +23,7 @@ const paymentMethods = [
 ];
 
 export default function GivePage() {
+  const { content } = useContent();
   const [selectedType, setSelectedType] = useState("tithe");
   const [selectedMethod, setSelectedMethod] = useState("momo");
   const [amount, setAmount] = useState("");
@@ -47,7 +49,7 @@ export default function GivePage() {
         <section className="pt-32 pb-20 bg-gradient-holy text-white relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
+              src={resolveImage(content.heroImages.home)}
               alt="Church sanctuary"
               className="w-full h-full object-cover"
             />
@@ -230,7 +232,7 @@ export default function GivePage() {
         <section className="py-16 bg-church-cream relative">
           <div className="absolute inset-0">
               <img
-                src={heroImage}
+                src={resolveImage(content.heroImages.home)}
                 alt="Church sanctuary"
                 className="w-full h-full object-cover"
               />
@@ -243,10 +245,10 @@ export default function GivePage() {
                 Bank Transfer Details
               </h3>
               <div className="space-y-2 text-muted-foreground">
-                <p><strong>Bank:</strong> Ghana Commercial Bank</p>
-                <p><strong>Account Name:</strong> Christ Apostolic Church International</p>
-                <p><strong>Account Number:</strong> XXXX-XXXX-XXXX</p>
-                <p><strong>Branch:</strong> Bubiashie</p>
+                <p><strong>Bank:</strong> {content.bankDetails.bankName}</p>
+                <p><strong>Account Name:</strong> {content.bankDetails.accountName}</p>
+                <p><strong>Account Number:</strong> {content.bankDetails.accountNumber}</p>
+                <p><strong>Branch:</strong> {content.bankDetails.branch}</p>
               </div>
             </div>
           </div>

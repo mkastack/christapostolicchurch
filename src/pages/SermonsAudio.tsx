@@ -6,72 +6,17 @@ import { Footer } from "@/components/layout/Footer";
 import { BookOpen, Clock, User, Download, Search, Filter, Mic, Play } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-church.jpg";
-
-const textSermons = [
-  {
-    id: 1,
-    title: "The Armor of God: Standing Firm in Faith",
-    preacher: "Pastor James Mensah",
-    date: "Jan 2, 2026",
-    readTime: "12 min read",
-    topic: "Spiritual Warfare",
-    excerpt: "In Ephesians 6, Paul describes the spiritual armor we need to stand against the enemy...",
-  },
-  {
-    id: 2,
-    title: "Grace Upon Grace: Understanding God's Favor",
-    preacher: "Elder Grace Owusu",
-    date: "Dec 30, 2025",
-    readTime: "10 min read",
-    topic: "Grace",
-    excerpt: "From His fullness we have all received, grace upon grace. What does this mean for us...",
-  },
-  {
-    id: 3,
-    title: "The Fruit of the Spirit: A Life Transformed",
-    preacher: "Pastor James Mensah",
-    date: "Dec 27, 2025",
-    readTime: "15 min read",
-    topic: "Holy Spirit",
-    excerpt: "But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness...",
-  },
-  {
-    id: 4,
-    title: "Finding Rest in Christ",
-    preacher: "Elder Grace Owusu",
-    date: "Dec 23, 2025",
-    readTime: "8 min read",
-    topic: "Rest",
-    excerpt: "Come to me, all who labor and are heavy laden, and I will give you rest...",
-  },
-  {
-    id: 5,
-    title: "The Power of Forgiveness",
-    preacher: "Pastor James Mensah",
-    date: "Dec 20, 2025",
-    readTime: "11 min read",
-    topic: "Forgiveness",
-    excerpt: "Forgiveness is not just an option for the believer—it is a command and a pathway to freedom...",
-  },
-  {
-    id: 6,
-    title: "Walking in Wisdom",
-    preacher: "Elder Grace Owusu",
-    date: "Dec 17, 2025",
-    readTime: "9 min read",
-    topic: "Wisdom",
-    excerpt: "If any of you lacks wisdom, let him ask of God, who gives generously to all...",
-  },
-];
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 const topics = ["All Topics", "Spiritual Warfare", "Grace", "Holy Spirit", "Rest", "Forgiveness", "Wisdom"];
 
 export default function AudioSermonsPage() {
+  const { content } = useContent();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTopic, setSelectedTopic] = useState("All Topics");
 
-  const filteredSermons = textSermons.filter((sermon) => {
+  const filteredSermons = content.textSermons.filter((sermon) => {
     const matchesSearch = sermon.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       sermon.preacher.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesTopic = selectedTopic === "All Topics" || sermon.topic === selectedTopic;
@@ -86,7 +31,7 @@ export default function AudioSermonsPage() {
         <section className="pt-32 pb-16 bg-gradient-holy text-white relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
+              src={resolveImage(content.heroImages.home)}
               alt="Church sanctuary"
               className="w-full h-full object-cover"
             />
@@ -209,7 +154,7 @@ export default function AudioSermonsPage() {
         <section className="py-16 bg-background relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
+              src={resolveImage(content.heroImages.sermons)}
               alt="Church sanctuary"
               className="w-full h-full object-cover"
             />

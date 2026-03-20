@@ -181,6 +181,9 @@ export function Footer() {
               <Link to="/terms" className="text-white/40 hover:text-white text-[10px] font-bold transition-colors uppercase tracking-widest">
                 Terms
               </Link>
+              <Link to="/admin" className="text-white/40 hover:text-white text-[10px] font-bold transition-colors uppercase tracking-widest">
+                Admin
+              </Link>
               <button
                 onClick={scrollToTop}
                 className="w-8 h-8 bg-church-gold rounded-md flex items-center justify-center text-white hover:bg-church-gold-light transition-colors ml-4 shadow-[0_4px_10px_rgba(0,0,0,0.2)] hover:!-translate-y-1"

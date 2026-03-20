@@ -3,22 +3,8 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, MapPin, Clock, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-church.jpg";
-
-const events = [
-  {
-    id: 1,
-    title: "Solid Foundation 2026",
-    date: "Jan 10, 2026",
-    time: "6:00 PM - 8:30 PM",
-    location: "Church Premises",
-    description: "An evening of worship, and experience faith, hope, and transformation.",
-    category: "Youth",
-    type: "Join Now",
-    featured: true,
-  },
-
-];
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 const categoryColors: Record<string, string> = {
   Prayer: "bg-blue-100/10 text-blue-700 dark:bg-blue-500/10 dark:text-blue-400",
@@ -32,6 +18,8 @@ const categoryColors: Record<string, string> = {
 const defaultCategoryColor = "bg-muted text-muted-foreground";
 
 export default function EventsPage() {
+  const { content } = useContent();
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -40,8 +28,8 @@ export default function EventsPage() {
         <section className="pt-32 pb-20 bg-gradient-holy text-white relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
-              alt="Church sanctuary"
+              src={content.heroImages.events}
+              alt="Events Header"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-hero-overlay" />
@@ -69,7 +57,7 @@ export default function EventsPage() {
         <section className="py-20 bg-church-cream">
           <div className="container mx-auto px-6">
             <div className="grid lg:grid-cols-2 gap-8">
-              {events.map((event, index)  => (
+              {content.events.map((event, index)  => (
                 <motion.div
                   key={event.id}
                   initial={{ opacity: 0, y: 30 }}
@@ -123,14 +111,12 @@ export default function EventsPage() {
           </div>
         </section>
 
-
-
         {/* Calendar CTA */}
         <section className="py-16 bg-background relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
-              alt="Church sanctuary"
+              src={content.heroImages.home}
+              alt="CTA Background"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-hero-overlay" />
@@ -149,9 +135,9 @@ export default function EventsPage() {
                 <input
                   type="email"
                   placeholder="Enter your email"
-                  className="flex-1 px-2 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-church-gold"
+                  className="flex-1 px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-church-gold bg-white/10 text-white placeholder:text-white/40"
                 />
-                <Button className="bg-gradient-red text-white hover:opacity-90 transition-opacity">Subscribe</Button>
+                <Button className="bg-gradient-red text-white hover:opacity-90 transition-opacity px-8">Subscribe</Button>
               </div>
             </div>
           </div>

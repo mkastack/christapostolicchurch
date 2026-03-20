@@ -1,73 +1,59 @@
-# Welcome to your Lovable project
+# Christ Apostolic Church International - Bubiashie Central
 
-## Project info
+Welcome to the official website of Christ Apostolic Church International (CACI), Bubiashie Central. This platform is designed to bring our church community closer, sharing the word of God, upcoming events, and various ways to get involved in our ministries.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🌟 Mission & Vision
 
-## How can I edit this code?
+Our mission is to spread the Gospel of Jesus Christ, nurturing faith, and providing a sanctuary for worship and spiritual growth. We believe in the power of prayer, the truth of the Bible, and the transformation of lives through Christ.
 
-There are several ways of editing your application.
+## ✨ Key Features
 
-**Use Lovable**
+- **Ministries**: Explore our various departments including Men, Women, Youth, Children, and Media & Technical.
+- **Sermons**: Access audio and video sermons to stay spiritually nourished throughout the week.
+- **Events**: Stay updated with our upcoming church programs and community outreach activities.
+- **Online Giving**: Securely support the church's mission through our integrated donation platform.
+- **Prayer Requests**: A dedicated space to share your prayer needs with our fellowship.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## 🛠️ Tech Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+This project is built with modern web technologies for a fast, responsive, and accessible experience:
 
-**Use your preferred IDE**
+- **Framework**: [React](https://reactjs.org/) with [Vite](https://vitejs.dev/)
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components**: [shadcn/ui](https://ui.shadcn.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
+- **Animations**: [Framer Motion](https://www.framer.com/motion/)
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## 🚀 Local Development
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+To run this project locally, follow these steps:
 
-Follow these steps:
+1. **Clone the repository**:
+   ```bash
+   git clone <YOUR_GIT_URL>
+   cd cac
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+3. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
 
-# Step 3: Install the necessary dependencies.
-npm i
+4. **Build for production**:
+   ```bash
+   npm run build
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
-```
+## 🌐 Deployment
 
-**Edit a file directly in GitHub**
+The site is hosted at [cacibubiashiecentral.vercel.app](https://cacibubiashiecentral.vercel.app/).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+---
 
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+© 2024 Christ Apostolic Church International - Bubiashie Central. All rights reserved.

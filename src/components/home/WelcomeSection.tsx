@@ -2,11 +2,17 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Users, Heart, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useContent } from "@/context/ContentContext";
 
 export function WelcomeSection() {
+  const { content } = useContent();
+
   return (
-    <section className="py-20 lg:py-28 bg-church-cream">
-      <div className="container mx-auto px-6">
+    <section className="py-24 lg:py-32 bg-church-cream relative overflow-hidden">
+      {/* Background Decorative Element */}
+      <div className="absolute top-0 right-0 w-1/3 h-full bg-church-gold/5 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
+      
+      <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left Content */}
           <motion.div
@@ -18,20 +24,15 @@ export function WelcomeSection() {
             <span className="inline-block px-4 py-1.5 bg-church-gold/10 text-church-red rounded-full text-sm font-medium mb-4">
               Welcome to Our Church
             </span>
-            <h2 className="font-body text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground leading-tight mb-4">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-[1.1] mb-6">
               Experience God's Love in Our{" "}
-              <span className="text-gradient-red font-bold">Community</span>
+              <span className="text-gradient-red">Community</span>
             </h2>
             <p className="text-muted-foreground text-sm leading-tight text-justify mb-4 font-heading">
-              Christ Apostolic Church International - Bubiashie Central is a vibrant 
-              community of believers committed to spreading the Gospel of Jesus Christ. 
-              We welcome you with open hearts to experience the transforming power of 
-              God's love.
+              {content.welcomeText1}
             </p>
             <p className="text-muted-foreground text-sm leading-tight text-justify mb-6">
-              Whether you're seeking spiritual growth, fellowship, or a place to call 
-              home, our doors are always open. Join us for worship, connect with our 
-              ministries, and become part of our family.
+              {content.welcomeText2}
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Button variant="churchPrimary" size="lg" asChild>

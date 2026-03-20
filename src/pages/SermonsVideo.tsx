@@ -3,84 +3,26 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Play, Clock, User, Filter, Search } from "lucide-react";
+import { Play, Clock, User, Filter, Search, Share2, BookOpen } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-church.jpg";
-import Image from "@/assets/2.jpeg"
-
-const videoSermons = [
-  {
-    id: 1,
-    title: "Walking in Faith: Trusting God's Plan",
-    preacher: "Pastor James Mensah",
-    date: "Jan 1, 2026",
-    duration: "45 min",
-    topic: "Faith",
-    thumbnail: Image,
-    videoUrl: "#",
-  },
-  {
-    id: 2,
-    title: "The Power of Prayer in Difficult Times",
-    preacher: "Elder Grace Owusu",
-    date: "Dec 29, 2025",
-    duration: "38 min",
-    topic: "Prayer",
-    thumbnail: Image,
-    videoUrl: "#",
-  },
-  {
-    id: 3,
-    title: "Living a Life of Purpose",
-    preacher: "Pastor James Mensah",
-    date: "Dec 25, 2025",
-    duration: "52 min",
-    topic: "Purpose",
-    thumbnail: Image,
-    videoUrl: "#",
-  },
-  {
-    id: 4,
-    title: "The Joy of Salvation",
-    preacher: "Pastor James Mensah",
-    date: "Dec 22, 2025",
-    duration: "41 min",
-    topic: "Salvation",
-    thumbnail: Image,
-    videoUrl: "#",
-  },
-  {
-    id: 5,
-    title: "Building Strong Families",
-    preacher: "Elder Grace Owusu",
-    date: "Dec 18, 2025",
-    duration: "48 min",
-    topic: "Family",
-    thumbnail: Image,
-    videoUrl: "#",
-  },
-  {
-    id: 6,
-    title: "Overcoming Fear with Faith",
-    preacher: "Pastor James Mensah",
-    date: "Dec 15, 2025",
-    duration: "44 min",
-    topic: "Faith",
-    thumbnail: Image,
-    videoUrl: "#",
-  },
-];
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 const topics = ["All Topics", "Faith", "Prayer", "Purpose", "Salvation", "Family"];
 
 export default function VideoSermonsPage() {
+  const { content } = useContent();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTopic, setSelectedTopic] = useState("All Topics");
 
-  const filteredSermons = videoSermons.filter((sermon) => {
-    const matchesSearch = sermon.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      sermon.preacher.toLowerCase().includes(searchQuery.toLowerCase());
+  const videoSermons = content?.videoSermons || [];
+  const featuredSermon = videoSermons.length > 0 ? videoSermons[0] : null;
+  const otherSermons = videoSermons.length > 1 ? videoSermons.slice(1) : [];
+
+  const filteredSermons = (selectedTopic === "All Topics" ? otherSermons : videoSermons).filter((sermon) => {
+    const matchesSearch = (sermon.title || "").toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (sermon.preacher || "").toLowerCase().includes(searchQuery.toLowerCase());
     const matchesTopic = selectedTopic === "All Topics" || sermon.topic === selectedTopic;
     return matchesSearch && matchesTopic;
   });
@@ -92,11 +34,13 @@ export default function VideoSermonsPage() {
         {/* Hero Section */}
         <section className="pt-32 pb-16 bg-gradient-holy text-white relative">
           <div className="absolute inset-0">
-            <img
-              src={heroImage}
-              alt="Church sanctuary"
-              className="w-full h-full object-cover"
-            />
+            {content?.heroImages?.sermons && (
+              <img
+                src={resolveImage(content.heroImages.sermons)}
+                alt="Sermons Header"
+                className="w-full h-full object-cover"
+              />
+            )}
             <div className="absolute inset-0 bg-hero-overlay" />
           </div>
           <div className="container mx-auto px-6 relative">
@@ -118,8 +62,69 @@ export default function VideoSermonsPage() {
           </div>
         </section>
 
+        {/* Featured Sermon */}
+        {featuredSermon && (
+          <section className="py-20 bg-background relative overflow-hidden">
+            <div className="container mx-auto px-6">
+              <div className="flex flex-col lg:flex-row gap-12 items-center">
+                <motion.div 
+                  initial={{ opacity: 0, x: -50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  className="flex-1 w-full"
+                >
+                  <div className="relative aspect-video rounded-3xl overflow-hidden shadow-2xl group">
+                    <img 
+                      src={resolveImage(featuredSermon.thumbnail)} 
+                      alt={featuredSermon.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
+                      <motion.button
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={() => window.open(featuredSermon.videoUrl, "_blank")}
+                        className="w-20 h-20 rounded-full bg-church-red/90 text-white flex items-center justify-center shadow-2xl backdrop-blur-sm"
+                      >
+                        <Play className="w-10 h-10 fill-current ml-1" />
+                      </motion.button>
+                    </div>
+                  </div>
+                </motion.div>
+                <motion.div 
+                  initial={{ opacity: 0, x: 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  className="flex-1 space-y-6"
+                >
+                  <span className="px-4 py-1.5 bg-church-red/10 text-church-red rounded-full text-sm font-bold uppercase tracking-wider">
+                    Featured Sermon
+                  </span>
+                  <h2 className="text-4xl sm:text-5xl font-serif font-bold text-church-deep-blue leading-tight">
+                    {featuredSermon.title}
+                  </h2>
+                  <p className="text-muted-foreground text-lg leading-relaxed">
+                    Join {featuredSermon.preacher} for a transformative message on {featuredSermon.topic}. 
+                    This powerful teaching explores God's truth in a dynamic way.
+                  </p>
+                  <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-border">
+                    <div className="flex items-center gap-2">
+                       <User className="w-5 h-5 text-church-gold" />
+                       <span className="font-medium">{featuredSermon.preacher}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                       <Clock className="w-5 h-5" />
+                       <span>{featuredSermon.duration}</span>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </section>
+        )}
+
         {/* Filters */}
-        <section className="py-8 bg-background border-b border-border sticky top-20 z-30">
+        <section className="py-10 bg-white/80 backdrop-blur-md border-y border-border sticky top-20 z-40">
           <div className="container mx-auto px-6">
             <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
               <div className="relative w-full sm:w-80">
@@ -168,7 +173,7 @@ export default function VideoSermonsPage() {
                   >
                     <div className="relative overflow-hidden aspect-video">
                       <img
-                        src={sermon.thumbnail}
+                        src={resolveImage(sermon.thumbnail)}
                         alt={sermon.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
@@ -183,7 +188,27 @@ export default function VideoSermonsPage() {
                         {sermon.topic}
                       </span>
                     </div>
-                    <div className="p-6">
+                    <div className="p-6 relative">
+                      <div className="absolute -top-12 right-6">
+                        <Button 
+                          size="icon" 
+                          variant="secondary" 
+                          className="rounded-full shadow-lg bg-white hover:bg-church-red hover:text-white transition-colors"
+                          onClick={() => {
+                            if (navigator.share) {
+                              navigator.share({
+                                title: sermon.title,
+                                text: `Watch this sermon: ${sermon.title} by ${sermon.preacher}`,
+                                url: sermon.videoUrl
+                              });
+                            } else {
+                              toast.success("Ready to share!");
+                            }
+                          }}
+                        >
+                          <Share2 className="w-4 h-4" />
+                        </Button>
+                      </div>
                       <h3 className="font-serif font-semibold text-lg text-foreground mb-3 group-hover:text-red-500 transition-colors">
                         {sermon.title}
                       </h3>
@@ -203,8 +228,17 @@ export default function VideoSermonsPage() {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-20">
-                <p className="text-muted-foreground text-lg">No sermons found matching your criteria.</p>
+              <div className="text-center py-24 bg-white/50 backdrop-blur-sm rounded-3xl border border-dashed border-border/60">
+                <div className="max-w-md mx-auto">
+                  <div className="w-16 h-16 bg-muted/30 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <BookOpen className="w-8 h-8 text-muted-foreground/40" />
+                  </div>
+                  <h3 className="text-xl font-serif font-bold text-church-deep-blue mb-2">More Sermons Coming Soon</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    We are currently preparing more spirit-filled messages for you. 
+                    Check back shortly or browse another topic to find what you're looking for.
+                  </p>
+                </div>
               </div>
             )}
           </div>
@@ -226,7 +260,7 @@ export default function VideoSermonsPage() {
         <section className="py-16 bg-background relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
+              src={resolveImage(content.heroImages.about)}
               alt="Church sanctuary"
               className="w-full h-full object-cover"
             />

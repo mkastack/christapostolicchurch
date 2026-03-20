@@ -4,9 +4,12 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Play, BookOpen, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-church.jpg";
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 export default function SermonsPage() {
+  const { content } = useContent();
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -15,8 +18,8 @@ export default function SermonsPage() {
         <section className="pt-32 pb-20 bg-gradient-holy text-white relative">
           <div className="absolute inset-0">
             <img
-              src={heroImage}
-              alt="Church sanctuary"
+              src={resolveImage(content.heroImages.sermons)}
+              alt="Sermons Hero"
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-hero-overlay" />

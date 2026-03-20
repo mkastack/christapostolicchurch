@@ -5,37 +5,16 @@ import { Footer } from "@/components/layout/Footer";
 import { Users, Target, Heart, BookOpen } from "lucide-react";
 import heroImage from "@/assets/11.jpeg";
 import Image from "@/assets/8.jpeg"
+import revSethFrimpongAgyekum from "@/assets/rev-seth-frimpong-agyekum.jpg";
+import elderCollinsGyimah from "@/assets/elder-collins-gyimah.jpg";
+import elderSamuelTettey from "@/assets/elder-samuel-tettey.jpg";
+import elderNewloveOheneSam from "@/assets/elder-newlove-ohene-sam.jpg";
+import elderEbenezerSarpong from "@/assets/elder-ebenezer-sarpong.jpg";
+import leadershipMember6 from "@/assets/leadership-member-6.jpg";
+import leadershipMember7 from "@/assets/leadership-member-7.jpg";
 
-const leaders = [
-  {
-    name: "Pastor James Mensah",
-    role: "General Overseer",
-    image: Image,
-  },
-  {
-    name: "Elder Grace Owusu",
-    role: "Associate Pastor",
-    image: Image,
-  },
-  {
-    name: "Deacon Samuel Asante",
-    role: "Church Administrator",
-    image: Image,
-  },
-  {
-    name: "Deaconess Martha Boateng",
-    role: "Women's Leader",
-    image: Image,
-  },
-];
-
-const beliefs = [
-  "We believe in one God, eternally existent in three persons: Father, Son, and Holy Spirit.",
-  "We believe in the deity of our Lord Jesus Christ, His virgin birth, His sinless life, His miracles.",
-  "We believe in the present ministry of the Holy Spirit, by whose indwelling the Christian is enabled to live a godly life.",
-  "We believe in the resurrection of both the saved and the lost.",
-  "We believe in the spiritual unity of believers in our Lord Jesus Christ.",
-];
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
   const count = useMotionValue(0);
@@ -58,6 +37,9 @@ function Counter({ value, suffix = "" }: { value: number; suffix?: string }) {
 }
 
 export default function AboutPage() {
+  const { content } = useContent();
+  const { leaders, beliefs, history, vision, mission } = content;
+
   return (
     <div className="min-h-screen">
       <Navbar />
@@ -66,7 +48,7 @@ export default function AboutPage() {
         <section className="pt-32 pb-20 bg-gradient-holy text-white relative">
            <div className="absolute inset-0">
               <img
-                src={heroImage}
+                src={content.heroImages.about}
                 alt="Church sanctuary"
                 className="w-full h-full object-cover object-center"
               />
@@ -104,19 +86,9 @@ export default function AboutPage() {
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-foreground mb-4">
                   Our History
                 </h2>
-                <p className="text-muted-foreground mb-4 text-justify text-sm leading-tight">
-                  Christ Apostolic Church International has a rich heritage spanning decades of faithful 
-                  service to God and community. Our Bubiashie Central assembly stands as a beacon of 
-                  hope in the heart of Accra, Ghana.
-                </p>
-                <p className="text-muted-foreground mb-4 text-justify text-sm leading-tight">
-                  Founded on the principles of prayer, faith, and evangelism, we have grown from a 
-                  small gathering to a vibrant congregation serving hundreds of families.
-                </p>
-                <p className="text-muted-foreground text-justify text-sm leading-tight">
-                  Today, we continue to build on the foundation laid by our founders, reaching new 
-                  generations with the timeless message of the Gospel.
-                </p>
+                <div className="text-muted-foreground mb-4 text-justify text-sm leading-tight whitespace-pre-wrap">
+                  {history}
+                </div>
               </motion.div>
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
@@ -158,8 +130,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Vision</h3>
                 <p className="text-muted-foreground text-justify">
-                  To be a Spirit-filled, Christ-centered community that transforms lives, 
-                  builds strong families, and impacts nations with the Gospel of Jesus Christ.
+                  {vision}
                 </p>
               </motion.div>
               <motion.div
@@ -174,8 +145,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="font-serif text-2xl font-bold text-foreground mb-4">Our Mission</h3>
                 <p className="text-muted-foreground text-justify">
-                  To worship God, win souls, disciple believers, and demonstrate the love of 
-                  Christ through service to our community and beyond.
+                  {mission}
                 </p>
               </motion.div>
             </div>
@@ -237,7 +207,7 @@ export default function AboutPage() {
                 >
                   <div className="aspect-square overflow-hidden">
                     <img
-                      src={leader.image}
+                      src={resolveImage(leader.image) || Image}
                       alt={leader.name}
                       className="w-full h-full object-cover"
                     />

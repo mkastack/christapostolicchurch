@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import heroImage from "@/assets/hero-church.jpg";
+import { useContent } from "@/context/ContentContext";
+import { resolveImage } from "@/lib/image-utils";
 
 export default function ContactPage() {
+  const { content } = useContent();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -37,7 +39,7 @@ export default function ContactPage() {
         <section className="pt-32 pb-20 bg-gradient-holy text-white relative">
         <div className="absolute inset-0">
           <img
-            src={heroImage}
+            src={resolveImage(content.heroImages.home)}
             alt="Church sanctuary"
             className="w-full h-full object-cover"
           />
@@ -88,8 +90,8 @@ export default function ContactPage() {
                         <Phone className="w-6 h-6 text-church-deep-blue dark:text-church-gold" />
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Phone Number</h4>
-                      <p className="text-muted-foreground text-sm">+233 XX XXX XXXX</p>
-                      <p className="text-muted-foreground text-sm">+233 XX XXX XXXX</p>
+                      <p className="text-muted-foreground text-sm">{content.contactInfo.phone1}</p>
+                      <p className="text-muted-foreground text-sm">{content.contactInfo.phone2}</p>
                     </div>
 
                     {/* Email Section */}
@@ -98,7 +100,7 @@ export default function ContactPage() {
                         <Mail className="w-6 h-6 text-church-deep-blue dark:text-church-gold" />
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Email</h4>
-                      <p className="text-muted-foreground text-sm break-all">christapostolicchurchbubiashie@gmail.com</p>
+                      <p className="text-muted-foreground text-sm break-all">{content.contactInfo.email}</p>
                     </div>
 
                     {/* Location Section */}
@@ -108,8 +110,7 @@ export default function ContactPage() {
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Location</h4>
                       <p className="text-muted-foreground text-sm leading-relaxed">
-                        Christ Apostolic Church International<br />
-                        Bubiashie Central, Accra, Ghana
+                        {content.contactInfo.address}
                       </p>
                     </div>
 
@@ -120,8 +121,8 @@ export default function ContactPage() {
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Service Times</h4>
                       <div className="space-y-1">
-                        <p className="text-muted-foreground text-sm">Sun: 8:00 AM & 10:30 AM</p>
-                        <p className="text-muted-foreground text-sm">Wed: 6:00 PM | Fri: 6:00 PM</p>
+                        <p className="text-muted-foreground text-sm">Sun: {content.contactInfo.serviceTimes.sunday}</p>
+                        <p className="text-muted-foreground text-sm">Wed: {content.contactInfo.serviceTimes.wednesday} | Fri: {content.contactInfo.serviceTimes.friday}</p>
                       </div>
                     </div>
                   </div>

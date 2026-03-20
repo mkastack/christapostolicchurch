@@ -6,9 +6,10 @@ import { Heart, Send, MessageSquare, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useToast } from "@/hooks/use-toast";
 import heroImage from "@/assets/8.jpeg";
 import heroImage2 from "@/assets/10.jpeg";
+import { supabase } from "@/lib/supabase";
+import { toast } from "sonner";
 
 const testimonies = [
   {
@@ -45,24 +46,50 @@ export default function PrayerPage() {
   });
   const [prayerSubmitted, setPrayerSubmitted] = useState(false);
   const [testimonySubmitted, setTestimonySubmitted] = useState(false);
-  const { toast } = useToast();
+  // const { toast } = useToast(); // Using sonner toast instead
 
-  const handlePrayerSubmit = (e: React.FormEvent) => {
+  const handlePrayerSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setPrayerSubmitted(true);
-    toast({
-      title: "Prayer Request Submitted",
-      description: "Our prayer team will lift your request to God.",
-    });
+    try {
+      const { error } = await supabase
+        .from('prayer_requests')
+        .insert([{
+          name: prayerForm.isAnonymous ? "Anonymous" : prayerForm.name,
+          email: prayerForm.email,
+          request: prayerForm.request,
+          is_anonymous: prayerForm.isAnonymous
+        }]);
+
+      if (error) throw error;
+
+      setPrayerSubmitted(true);
+      toast.success("Prayer Request Submitted. Our team will lift your request to God.");
+    } catch (error: any) {
+      console.error("Prayer submission error:", error.message);
+      toast.error("Failed to submit prayer request. Please try again.");
+    }
   };
 
-  const handleTestimonySubmit = (e: React.FormEvent) => {
+  const handleTestimonySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setTestimonySubmitted(true);
-    toast({
-      title: "Testimony Submitted",
-      description: "Thank you for sharing what God has done!",
-    });
+    try {
+      const { error } = await supabase
+        .from('testimonies')
+        .insert([{
+          name: testimonyForm.name,
+          email: testimonyForm.email,
+          testimony: testimonyForm.testimony,
+          is_approved: false
+        }]);
+
+      if (error) throw error;
+
+      setTestimonySubmitted(true);
+      toast.success("Testimony Submitted. Thank you for sharing what God has done!");
+    } catch (error: any) {
+      console.error("Testimony submission error:", error.message);
+      toast.error("Failed to submit testimony. Please try again.");
+    }
   };
 
   return (
