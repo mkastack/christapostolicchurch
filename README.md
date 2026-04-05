@@ -58,3 +58,4 @@ The site is hosted at [cacibubiashiecentral.vercel.app](https://cacibubiashiecen
 
 © 2026 Christ Apostolic Church International - Bubiashie Central. All rights reserved.
 "# CAC" 
+"# christ-apostolic-church" 
