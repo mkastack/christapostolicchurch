@@ -74,51 +74,63 @@
     --sidebar-ring: 216 60% 25%;
   }
 
+  /* Night theme: deep navy base, moonlight blue accents, cool mist text */
   .dark {
-    --background: 220 25% 10%;
-    --foreground: 40 20% 95%;
+    --background: 222 47% 8%;
+    --foreground: 210 40% 96%;
 
-    --card: 220 25% 14%;
-    --card-foreground: 40 20% 95%;
+    --card: 222 40% 11%;
+    --card-foreground: 210 40% 96%;
 
-    --popover: 220 25% 14%;
-    --popover-foreground: 40 20% 95%;
+    --popover: 222 42% 12%;
+    --popover-foreground: 210 40% 96%;
 
-    --primary: 35 55% 55%;
-    --primary-foreground: 220 25% 8%;
+    --primary: 217 70% 58%;
+    --primary-foreground: 222 47% 98%;
 
-    --secondary: 220 20% 16%;
-    --secondary-foreground: 40 20% 95%;
+    --secondary: 222 35% 16%;
+    --secondary-foreground: 210 35% 94%;
 
-    --muted: 220 20% 18%;
-    --muted-foreground: 214 20% 60%;
+    --muted: 222 28% 17%;
+    --muted-foreground: 215 20% 68%;
 
-    --accent: 216 60% 40%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 213 55% 48%;
+    --accent-foreground: 210 40% 98%;
 
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 62% 42%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 220 20% 20%;
-    --input: 220 20% 20%;
-    --ring: 35 55% 55%;
+    --border: 222 28% 22%;
+    --input: 222 30% 18%;
+    --ring: 217 70% 58%;
 
-    --church-deep-blue: 216 50% 35%;
-    --church-royal-blue: 216 60% 45%;
-    --church-light-blue: 216 30% 18%;
-    --church-gold: 35 55% 55%;
-    --church-gold-light: 40 50% 45%;
-    --church-cream: 220 20% 12%;
-    --church-warm-white: 220 20% 10%;
+    /* Church tokens tuned for night (cool blues + warm gold accents) */
+    --church-deep-blue: 214 45% 72%;
+    --church-royal-blue: 217 62% 68%;
+    --church-light-blue: 222 35% 18%;
+    --church-gold: 38 58% 58%;
+    --church-gold-light: 42 55% 72%;
+    --church-cream: 222 32% 14%;
+    --church-warm-white: 222 25% 10%;
 
-    --sidebar-background: 220 25% 10%;
-    --sidebar-foreground: 40 20% 95%;
-    --sidebar-primary: 35 55% 55%;
-    --sidebar-primary-foreground: 220 25% 8%;
-    --sidebar-accent: 220 20% 16%;
-    --sidebar-accent-foreground: 40 20% 95%;
-    --sidebar-border: 220 20% 20%;
-    --sidebar-ring: 35 55% 55%;
+    --gradient-holy: linear-gradient(135deg, hsl(222 48% 14%) 0%, hsl(220 52% 22%) 50%, hsl(217 45% 28%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 55% 48%) 0%, hsl(42 50% 58%) 100%);
+    --gradient-red: linear-gradient(135deg, hsl(5 65% 52%) 0%, hsl(355 60% 42%) 100%);
+    --gradient-light: linear-gradient(180deg, hsl(222 42% 10%) 0%, hsl(222 38% 13%) 100%);
+    --gradient-hero-overlay: linear-gradient(180deg, hsla(222 55% 8% / 0.55) 0%, hsla(222 50% 6% / 0.88) 100%);
+
+    --shadow-soft: 0 4px 14px -2px hsla(222 60% 4% / 0.45);
+    --shadow-card: 0 8px 24px -6px hsla(222 50% 4% / 0.5);
+    --shadow-gold: 0 4px 16px -2px hsla(217 70% 50% / 0.25);
+
+    --sidebar-background: 222 44% 9%;
+    --sidebar-foreground: 210 40% 96%;
+    --sidebar-primary: 217 70% 58%;
+    --sidebar-primary-foreground: 222 47% 98%;
+    --sidebar-accent: 222 32% 16%;
+    --sidebar-accent-foreground: 210 35% 94%;
+    --sidebar-border: 222 28% 20%;
+    --sidebar-ring: 217 70% 58%;
   }
 }
 

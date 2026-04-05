@@ -89,7 +89,7 @@ export function Navbar() {
                         ? "text-church-red bg-church-gold/10" 
                         : "text-church-red"
                       : isScrolled
-                        ? "text-foreground/80 hover:text-church-deep-blue dark:hover:text-church-gold hover:bg-muted"
+                        ? "text-foreground/80 hover:text-church-deep-blue dark:hover:text-primary hover:bg-muted"
                         : "text-white/90 hover:text-white hover:bg-white/10"
                   }`}
                 >
@@ -110,7 +110,7 @@ export function Navbar() {
                         <Link
                           key={subLink.name}
                           to={subLink.path}
-                          className="block px-4 py-2 text-sm text-foreground/80 hover:text-church-deep-blue dark:hover:text-church-gold hover:bg-muted transition-colors"
+                          className="block px-4 py-2 text-sm text-foreground/80 hover:text-church-deep-blue dark:hover:text-primary hover:bg-muted transition-colors"
                         >
                           {subLink.name}
                         </Link>

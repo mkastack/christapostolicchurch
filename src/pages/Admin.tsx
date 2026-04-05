@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { useContent, Ministry, Leader } from "@/context/ContentContext";
@@ -8,11 +8,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Label } from "@/components/ui/label";
-import { Plus, Trash2, Save, LayoutDashboard, Users, Info, BookOpen, Video, Mic, Calendar, Image as ImageIcon, LogOut, Phone, MessageSquare, Loader2 } from "lucide-react";
+import { Plus, Trash2, Save, LayoutDashboard, Users, Info, BookOpen, Video, Calendar, Image as ImageIcon, Phone, MessageSquare, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { Event, VideoSermon, TextSermon } from "@/context/ContentContext";
+import { Event, VideoSermon } from "@/context/ContentContext";
 import { FileUploader } from "@/components/admin/FileUploader";
-import { useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 
 const AUTHORIZED_EMAILS = ["mkastack373@gmail.com", "mycrush120@yahoo.com"];
@@ -53,8 +52,8 @@ export default function AdminPage() {
   const handleSaveSettings = async () => {
     try {
       setIsDataLoading(true);
-      updateContent(localContent); // update context state
-      await saveChanges(); // save global settings
+      updateContent(localContent);
+      await saveChanges(localContent);
       toast.success("Settings saved successfully!");
     } catch (e: any) {
       toast.error("Failed to save: " + e.message);
@@ -89,6 +88,47 @@ export default function AdminPage() {
       fetchAdminData();
     }
   }, [isAuthenticated]);
+
+  const deletePrayerRequest = async (id: string) => {
+    try {
+      const { error } = await supabase.from("prayer_requests").delete().eq("id", id);
+      if (error) throw error;
+      setPrayerRequests((prev) => prev.filter((p) => p.id !== id));
+      toast.success("Prayer request removed.");
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      toast.error("Delete failed: " + msg);
+    }
+  };
+
+  const toggleTestimonyApproval = async (id: string, currentlyApproved: boolean) => {
+    try {
+      const { error } = await supabase
+        .from("testimonies")
+        .update({ is_approved: !currentlyApproved })
+        .eq("id", id);
+      if (error) throw error;
+      setTestimonySubmissions((prev) =>
+        prev.map((t) => (t.id === id ? { ...t, is_approved: !currentlyApproved } : t))
+      );
+      toast.success(currentlyApproved ? "Marked as pending." : "Testimony approved.");
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      toast.error("Update failed: " + msg);
+    }
+  };
+
+  const deleteTestimony = async (id: string) => {
+    try {
+      const { error } = await supabase.from("testimonies").delete().eq("id", id);
+      if (error) throw error;
+      setTestimonySubmissions((prev) => prev.filter((t) => t.id !== id));
+      toast.success("Testimony removed.");
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e);
+      toast.error("Delete failed: " + msg);
+    }
+  };
 
   // --- MINISTRY OPERATIONS ---
   const saveMinistry = async (index: number) => {
@@ -153,9 +193,19 @@ export default function AdminPage() {
   };
 
   // --- SERMON OPERATIONS ---
-  const saveSermon = async (sermon: any) => {
+  const saveSermon = async (sermon: VideoSermon) => {
     try {
-      const { error } = await supabase.from('video_sermons').upsert(sermon);
+      const row = {
+        id: sermon.id,
+        title: sermon.title,
+        preacher: sermon.preacher,
+        date: sermon.date,
+        duration: sermon.duration,
+        topic: sermon.topic,
+        thumbnail: sermon.thumbnail,
+        video_url: sermon.videoUrl,
+      };
+      const { error } = await supabase.from("video_sermons").upsert(row);
       if (error) throw error;
       toast.success("Sermon saved!");
     } catch (e: any) {
@@ -262,7 +312,7 @@ export default function AdminPage() {
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-beach-cream/30 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-muted/40 flex items-center justify-center p-6">
         <Card className="w-full max-w-md shadow-2xl border-none">
           <CardHeader className="text-center space-y-2">
             <div className="mx-auto w-16 h-16 bg-church-red/10 rounded-full flex items-center justify-center mb-2">
@@ -310,7 +360,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-beach-cream/30">
+    <div className="min-h-screen bg-muted/40">
       <Navbar />
       <main className="pt-32 pb-20 container mx-auto px-6">
         <div className="flex justify-between items-start mb-10">
@@ -588,7 +638,7 @@ export default function AdminPage() {
                   <CardTitle>Upcoming Events</CardTitle>
                   <CardDescription>Manage your church events and programs.</CardDescription>
                 </div>
-                <Button onClick={addEvent} variant="outline" className="gap-2 border-church-gold/30 hover:bg-church-gold/10">
+                <Button onClick={addEventDB} variant="outline" className="gap-2 border-church-gold/30 hover:bg-church-gold/10">
                   <Plus className="w-4 h-4" />
                   Add New Event
                 </Button>

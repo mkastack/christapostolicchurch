@@ -101,7 +101,8 @@ export interface SiteContent {
 interface ContentContextType {
   content: SiteContent;
   updateContent: (newContent: Partial<SiteContent>) => void;
-  saveChanges: () => Promise<void>;
+  /** Pass explicit content from admin local state so saves are not stale after updateContent. */
+  saveChanges: (contentToSave?: SiteContent) => Promise<void>;
   isLoading: boolean;
   refreshContent: () => Promise<void>;
 }
@@ -157,6 +158,14 @@ const initialContent: SiteContent = {
       activities: ["Street Preaching", "Tract Distribution", "Home Visits"],
       iconName: "Globe",
       color: "bg-red-600"
+    },
+    {
+      id: "media",
+      name: "Media Team",
+      description: "Harnessing technology and media to spread the Gospel and enhance our worship experience.",
+      activities: ["Live Streaming", "Social Media", "Sound Engineering"],
+      iconName: "Mic",
+      color: "bg-slate-700"
     }
   ],
   leaders: [
@@ -332,21 +341,22 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setContent((prev) => ({ ...prev, ...newContent }));
   };
 
-  const saveChanges = async () => {
+  const saveChanges = async (contentToSave?: SiteContent) => {
+    const c = contentToSave ?? content;
     try {
       const { error } = await supabase.from('site_settings').upsert([
-        { key: 'hero_images', value: content.heroImages, updated_at: new Date().toISOString() },
-        { key: 'contact_info', value: content.contactInfo, updated_at: new Date().toISOString() },
-        { key: 'bank_details', value: content.bankDetails, updated_at: new Date().toISOString() },
+        { key: 'hero_images', value: c.heroImages, updated_at: new Date().toISOString() },
+        { key: 'contact_info', value: c.contactInfo, updated_at: new Date().toISOString() },
+        { key: 'bank_details', value: c.bankDetails, updated_at: new Date().toISOString() },
         { 
           key: 'about_text', 
           value: { 
-            history: content.history, 
-            vision: content.vision, 
-            mission: content.mission,
-            welcomeText1: content.welcomeText1,
-            welcomeText2: content.welcomeText2,
-            beliefs: content.beliefs
+            history: c.history, 
+            vision: c.vision, 
+            mission: c.mission,
+            welcomeText1: c.welcomeText1,
+            welcomeText2: c.welcomeText2,
+            beliefs: c.beliefs
           },
           updated_at: new Date().toISOString()
         }

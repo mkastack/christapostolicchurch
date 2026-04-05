@@ -111,7 +111,7 @@ export default function AudioSermonsPage() {
                         </div>
                       </div>
                       <div className="flex-1">
-                        <span className="inline-block px-3 py-1 bg-church-light-blue text-church-deep-blue dark:bg-church-gold/10 dark:text-church-gold rounded-full text-[10px] font-bold uppercase tracking-wider mb-3">
+                        <span className="inline-block px-3 py-1 bg-church-light-blue text-church-deep-blue dark:bg-primary/15 dark:text-primary rounded-full text-[10px] font-bold uppercase tracking-wider mb-3">
                           {sermon.topic}
                         </span>
                         <h3 className="font-serif font-semibold text-xl text-foreground mb-2 group-hover:text-red-500 transition-colors">

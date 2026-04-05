@@ -1,55 +1,61 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-// --- RESTORATION NOTE ---
-// To restore your site content, please replace the values below with your actual 
-// Supabase Project URL and Anon Key found in your Supabase Dashboard:
-// Settings -> API -> Project URL & anon public key
-// -------------------------
+/**
+ * Set these in a `.env` file in the project root (see `.env.example`):
+ *   VITE_SUPABASE_URL
+ *   VITE_SUPABASE_ANON_KEY
+ * Restart the dev server after changing `.env`.
+ */
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim() ?? "";
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() ?? "";
 
-const supabaseUrl = 'https://fljpnzagkandigyjuipi.supabase.co'; // Replace with your Project URL if different
-const supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY_HERE';
+const isConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
-let supabase_client;
+if (!isConfigured) {
+  console.warn(
+    "[Supabase] Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY. Copy .env.example to .env and add your keys from Supabase → Settings → API."
+  );
+}
 
-try {
-  if (!supabaseUrl || supabaseUrl.includes('YOUR_')) {
-    throw new Error("Supabase URL not configured");
-  }
-  if (!supabaseAnonKey || supabaseAnonKey.includes('YOUR_')) {
-    throw new Error("Supabase Anon Key not configured");
-  }
-  supabase_client = createClient(supabaseUrl, supabaseAnonKey);
-} catch (error) {
-  console.error("Supabase client initialization failed:", error);
-  // Create a functional mock to prevent app crashes during setup
-  const mockResult = { data: null, error: null };
-  const mockQueryBuilder = {
-    select: () => mockQueryBuilder,
-    insert: () => mockQueryBuilder,
-    update: () => mockQueryBuilder,
-    upsert: () => mockQueryBuilder,
-    delete: () => mockQueryBuilder,
-    eq: () => mockQueryBuilder,
-    order: () => mockQueryBuilder,
-    single: () => Promise.resolve(mockResult),
-    then: (resolve: any) => resolve(mockResult),
-  };
+const mockResult = { data: null, error: null };
+const mockQueryBuilder = {
+  select: () => mockQueryBuilder,
+  insert: () => mockQueryBuilder,
+  update: () => mockQueryBuilder,
+  upsert: () => mockQueryBuilder,
+  delete: () => mockQueryBuilder,
+  eq: () => mockQueryBuilder,
+  order: () => mockQueryBuilder,
+  single: () => Promise.resolve(mockResult),
+  then: (resolve: (v: typeof mockResult) => void) => resolve(mockResult),
+};
 
-  supabase_client = {
+function createMockClient(): SupabaseClient {
+  return {
     from: () => mockQueryBuilder,
     storage: {
       from: () => ({
-        upload: async () => ({ data: null, error: { message: "Storage not configured" } }),
-        getPublicUrl: () => ({ data: { publicUrl: "" } })
-      })
+        upload: async () => ({
+          data: null,
+          error: {
+            message:
+              "Supabase is not configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file and restart Vite.",
+          },
+        }),
+        getPublicUrl: (path: string) => ({
+          data: { publicUrl: path ? `https://example.invalid/${path}` : "" },
+        }),
+      }),
     },
     auth: {
       getSession: () => Promise.resolve({ data: { session: null }, error: null }),
-      onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } })
-    }
-  } as any;
-
+      onAuthStateChange: () => ({ data: { subscription: { unsubscribe: () => {} } } }),
+    },
+  } as unknown as SupabaseClient;
 }
 
-export const supabase = supabase_client;
+export const supabase: SupabaseClient = isConfigured
+  ? createClient(supabaseUrl, supabaseAnonKey)
+  : createMockClient();
 
+export const isSupabaseConfigured = isConfigured;

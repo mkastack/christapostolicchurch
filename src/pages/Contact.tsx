@@ -87,7 +87,7 @@ export default function ContactPage() {
                     {/* Phone Section */}
                     <div className="p-8 text-center border-b sm:border-r border-border hover:bg-muted/30 transition-colors">
                       <div className="w-12 h-12 rounded-full bg-church-gold/10 flex items-center justify-center mx-auto mb-4">
-                        <Phone className="w-6 h-6 text-church-deep-blue dark:text-church-gold" />
+                        <Phone className="w-6 h-6 text-church-deep-blue" />
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Phone Number</h4>
                       <p className="text-muted-foreground text-sm">{content.contactInfo.phone1}</p>
@@ -97,7 +97,7 @@ export default function ContactPage() {
                     {/* Email Section */}
                     <div className="p-8 text-center border-b border-border hover:bg-muted/30 transition-colors">
                       <div className="w-12 h-12 rounded-full bg-church-gold/10 flex items-center justify-center mx-auto mb-4">
-                        <Mail className="w-6 h-6 text-church-deep-blue dark:text-church-gold" />
+                        <Mail className="w-6 h-6 text-church-deep-blue" />
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Email</h4>
                       <p className="text-muted-foreground text-sm break-all">{content.contactInfo.email}</p>
@@ -106,7 +106,7 @@ export default function ContactPage() {
                     {/* Location Section */}
                     <div className="p-8 text-center border-b sm:border-b-0 sm:border-r border-border hover:bg-muted/30 transition-colors">
                       <div className="w-12 h-12 rounded-full bg-church-gold/10 flex items-center justify-center mx-auto mb-4">
-                        <MapPin className="w-6 h-6 text-church-deep-blue dark:text-church-gold" />
+                        <MapPin className="w-6 h-6 text-church-deep-blue" />
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Location</h4>
                       <p className="text-muted-foreground text-sm leading-relaxed">
@@ -117,7 +117,7 @@ export default function ContactPage() {
                     {/* Service Times Section */}
                     <div className="p-8 text-center hover:bg-muted/30 transition-colors">
                       <div className="w-12 h-12 rounded-full bg-church-gold/10 flex items-center justify-center mx-auto mb-4">
-                        <Clock className="w-6 h-6 text-church-deep-blue dark:text-church-gold" />
+                        <Clock className="w-6 h-6 text-church-deep-blue" />
                       </div>
                       <h4 className="font-bold text-foreground mb-2 text-lg">Service Times</h4>
                       <div className="space-y-1">
